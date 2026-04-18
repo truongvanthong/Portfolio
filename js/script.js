@@ -98,3 +98,7 @@ window.addEventListener('scroll', function() {
     element.style.transform = `translateY(${scrolled * speed}px)`;
   });
 });
+
+document.querySelectorAll('.js-copyright-year').forEach(function (element) {
+  element.textContent = String(new Date().getFullYear());
+});
