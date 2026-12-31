@@ -53,6 +53,12 @@ document.addEventListener("DOMContentLoaded", () => {
   if (toggleBtn && dropdownMenu) {
     toggleBtn.addEventListener("click", (event) => {
       event.stopPropagation();
+      const colorPopover = document.getElementById("mobile-color-popover");
+      const paletteBtn = document.querySelector(".js-palette-toggle");
+      if (colorPopover && colorPopover.classList.contains("open")) {
+        colorPopover.classList.remove("open");
+        if (paletteBtn) paletteBtn.setAttribute("aria-expanded", "false");
+      }
       const isOpen = dropdownMenu.classList.contains("open");
       setMobileMenuState(!isOpen);
     });

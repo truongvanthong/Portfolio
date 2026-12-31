@@ -1,154 +1,176 @@
 /* ==========================================================================
-   Style Switcher (Theme Color & Light/Dark Mode)
+   Integrated Theme Switcher (Desktop Sidebar + Mobile Header Popover)
+   Zero floating buttons overlapping page cards on any viewport size.
    ========================================================================== */
 
-.style-switcher {
-  position: fixed;
-  right: 0;
-  top: 50%;
-  transform: translate(100%, -50%);
-  width: 236px;
-  padding: 18px;
-  background: var(--surface-glass);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+.aside-theme-box {
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
   border: 1px solid var(--border-color);
-  border-radius: 16px;
-  box-shadow: var(--shadow-lg);
-  z-index: 950;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.style-switcher.open {
-  transform: translate(-18px, -50%);
+.aside-theme-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.style-switcher .s-icon {
-  position: absolute;
-  right: calc(100% + 14px);
-  height: 44px;
-  width: 44px;
+.aside-theme-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.theme-mode-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: 17px;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
   background: var(--surface-card);
   color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  box-shadow: var(--shadow-md);
+  font-size: 12.5px;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.25s ease, color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
-.style-switcher .s-icon:hover {
+.theme-mode-btn:hover {
   color: var(--skin-color);
   border-color: rgba(var(--skin-rgb), 0.45);
-  transform: translateY(-2px);
 }
 
-.style-switcher .s-icon:focus-visible {
+.theme-mode-btn:focus-visible {
   outline: 2px solid var(--skin-color);
   outline-offset: 2px;
 }
 
-.style-switcher .style-switcher-toggler {
-  top: 0;
-}
-
-.style-switcher .day-night {
-  top: 54px;
-}
-
-.style-switcher h4 {
-  margin: 0 0 14px;
-  color: var(--text-primary);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.style-switcher .colors {
+.colors {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   gap: 8px;
+  justify-items: center;
 }
 
-.style-switcher .color-btn {
-  width: 28px;
-  height: 28px;
+.color-btn {
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: 2px solid transparent;
   cursor: pointer;
   padding: 0;
-  position: relative;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.style-switcher .color-btn:hover {
-  transform: scale(1.12);
+.color-btn:hover {
+  transform: scale(1.14);
 }
 
-.style-switcher .color-btn:focus-visible {
+.color-btn:focus-visible {
   outline: 2px solid var(--text-primary);
   outline-offset: 2px;
 }
 
-.style-switcher .color-btn.active {
+.color-btn.active {
   transform: scale(1.1);
   box-shadow: 0 0 0 2px var(--surface-card), 0 0 0 4px var(--skin-color);
 }
 
-.style-switcher .color {
+.color-btn.color {
   background: linear-gradient(135deg, #4f46e5, #7c3aed);
 }
 
-.style-switcher .color-1 {
+.color-btn.color-1 {
   background: linear-gradient(135deg, #e11d48, #f43f5e);
 }
 
-.style-switcher .color-2 {
+.color-btn.color-2 {
   background: linear-gradient(135deg, #059669, #10b981);
 }
 
-.style-switcher .color-3 {
+.color-btn.color-3 {
   background: linear-gradient(135deg, #0284c7, #06b6d4);
 }
 
-.style-switcher .color-4 {
+.color-btn.color-4 {
   background: linear-gradient(135deg, #7c3aed, #a855f7);
 }
 
-.style-switcher .color-5 {
+.color-btn.color-5 {
   background: linear-gradient(135deg, #ea580c, #f59e0b);
 }
 
-@media (max-width: 1024px) {
-  .style-switcher {
-    top: auto;
-    bottom: 84px;
-    transform: translateX(100%);
-  }
+/* Mobile Header Theme Actions & Popover */
+.mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
 
-  .style-switcher.open {
-    transform: translateX(-14px);
-  }
+.icon-action-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
 
-  .style-switcher .s-icon {
-    right: calc(100% + 12px);
-    width: 42px;
-    height: 42px;
-    font-size: 16px;
-  }
+.icon-action-btn:hover {
+  color: var(--skin-color);
+  border-color: rgba(var(--skin-rgb), 0.45);
+}
 
-  .style-switcher .style-switcher-toggler {
-    top: auto;
-    bottom: 52px;
-  }
+.icon-action-btn:focus-visible {
+  outline: 2px solid var(--skin-color);
+  outline-offset: 2px;
+}
 
-  .style-switcher .day-night {
-    top: auto;
-    bottom: 0;
-  }
+.color-popover {
+  position: absolute;
+  right: 20px;
+  top: calc(100% + 10px);
+  width: 224px;
+  padding: 14px 16px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  z-index: 960;
+}
+
+.color-popover.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+.color-popover-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
