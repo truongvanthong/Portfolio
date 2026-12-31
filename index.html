@@ -409,8 +409,8 @@
                     <span class="highlight-label">Công bố nghiên cứu RAG/LLM</span>
                   </div>
                   <div class="highlight-item">
-                    <span class="highlight-value">4+ Dự án</span>
-                    <span class="highlight-label">Airflow · FastAPI · AI Chatbot</span>
+                    <span class="highlight-value">5+ Dự án</span>
+                    <span class="highlight-label">dbt · Airflow · FastAPI · RAG</span>
                   </div>
                 </div>
               </div>
@@ -720,13 +720,14 @@
                 <div class="icon">
                   <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
                 </div>
-                <h4>ETL (Extract, Transform, Load)</h4>
-                <p>Thiết kế và triển khai quy trình ETL tự động, xử lý dữ liệu quy mô nhỏ đến vừa.</p>
+                <h4>Data Engineering &amp; ETL</h4>
+                <p>Thiết kế kho dữ liệu Star Schema, pipeline ETL idempotent, data quality testing và CI/CD tự động.</p>
                 <div class="skill-tags">
+                  <span class="skill-tag">dbt-core</span>
                   <span class="skill-tag">Apache Airflow</span>
+                  <span class="skill-tag">Star Schema</span>
                   <span class="skill-tag">Docker</span>
-                  <span class="skill-tag">Data Pipeline</span>
-                  <span class="skill-tag">Automation</span>
+                  <span class="skill-tag">GitHub Actions</span>
                 </div>
               </article>
 
@@ -783,6 +784,85 @@
             </div>
 
             <div class="projects-grid">
+              <!-- Featured Project: VN IT Job Market Data Platform -->
+              <article class="project-card project-card--featured">
+                <div class="project-card-top">
+                  <div class="project-icon">
+                    <i class="fa-solid fa-database" aria-hidden="true"></i>
+                  </div>
+                  <div class="project-badges">
+                    <span class="project-category project-category--featured">
+                      <i class="fa-solid fa-star" aria-hidden="true"></i> Dự án nổi bật
+                    </span>
+                    <span class="project-category">Data Platform &amp; RAG</span>
+                  </div>
+                </div>
+                <h3 class="project-title">
+                  <a
+                    href="https://github.com/truongvanthong/vn-it-jobs-"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    VN IT Job Market Data Platform
+                  </a>
+                </h3>
+                <p class="project-desc">
+                  Nền tảng dữ liệu tự động thu thập tin tuyển dụng IT tại Việt Nam hằng ngày từ
+                  Official Public APIs (SmartRecruiters, Jobicy), chuẩn hóa &amp; chống trùng theo
+                  mô hình <strong>Star Schema</strong> (<code>raw → staging → marts</code>) bằng
+                  PostgreSQL 16 + dbt-core, điều phối qua Apache Airflow / GitHub Actions, phục vụ
+                  qua FastAPI + Streamlit Dashboard và tích hợp <strong>RAG CV Advisor</strong>
+                  (Qdrant + Google Gemini) gợi ý kỹ năng còn thiếu có trích dẫn tin tuyển dụng thực tế.
+                </p>
+                <div class="project-metrics">
+                  <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 75/75 dbt tests &amp; 47/47 pytest</span>
+                  <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Star Schema Warehouse</span>
+                  <span><i class="fa-solid fa-cloud" aria-hidden="true"></i> Live Deploy ($0/tháng)</span>
+                </div>
+                <div class="project-tech">
+                  <span>Python 3.12</span>
+                  <span>PostgreSQL 16</span>
+                  <span>dbt-core</span>
+                  <span>Apache Airflow</span>
+                  <span>FastAPI</span>
+                  <span>Streamlit</span>
+                  <span>Qdrant</span>
+                  <span>Gemini API</span>
+                  <span>Docker</span>
+                  <span>GitHub Actions</span>
+                </div>
+                <div class="project-footer project-footer--multi">
+                  <a
+                    href="https://vn-it-jobs.streamlit.app/"
+                    class="project-link project-link--primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                    <span>Live Dashboard</span>
+                  </a>
+                  <a
+                    href="https://vn-it-jobs-api.onrender.com/docs"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-solid fa-book" aria-hidden="true"></i>
+                    <span>Swagger API</span>
+                  </a>
+                  <a
+                    href="https://github.com/truongvanthong/vn-it-jobs-"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>Mã nguồn GitHub</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
+
               <!-- Project 1: Airflow -->
               <article class="project-card">
                 <div class="project-card-top">
