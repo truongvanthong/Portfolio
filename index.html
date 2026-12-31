@@ -5,527 +5,1188 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio Trương Văn Thông — Data Science, Python, FastAPI, RAG/LangChain, ETL và dự án thực tế."
+      content="Portfolio Trương Văn Thông — Data Science, Python, FastAPI, RAG/LangChain, ETL và các dự án thực tế."
     />
     <meta name="author" content="Trương Văn Thông" />
+    <meta name="theme-color" content="#4f46e5" />
     <link rel="canonical" href="https://portfolio.iuh-data-science.id.vn/" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:url" content="https://portfolio.iuh-data-science.id.vn/" />
-    <meta property="og:title" content="Trương Văn Thông — Portfolio" />
+    <meta property="og:title" content="Trương Văn Thông — Portfolio | Data Science &amp; Python" />
     <meta
       property="og:description"
-      content="Data Science, Python, FastAPI, RAG/LangChain, ETL — portfolio và dự án."
+      content="Data Science, Python, FastAPI, RAG/LangChain, ETL — portfolio và dự án thực tế."
     />
-    <meta property="og:image" content="https://portfolio.iuh-data-science.id.vn/assets/img/prof_pic.jpg" />
+    <meta
+      property="og:image"
+      content="https://portfolio.iuh-data-science.id.vn/assets/img/prof_pic.jpg"
+    />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Trương Văn Thông — Portfolio" />
+    <meta name="twitter:title" content="Trương Văn Thông — Portfolio | Data Science &amp; Python" />
     <meta
       name="twitter:description"
-      content="Data Science, Python, FastAPI, RAG/LangChain, ETL — portfolio và dự án."
+      content="Data Science, Python, FastAPI, RAG/LangChain, ETL — portfolio và dự án thực tế."
     />
-    <meta name="twitter:image" content="https://portfolio.iuh-data-science.id.vn/assets/img/prof_pic.jpg" />
-    <!--File css-->
-    <link rel="icon" href="./assets/img/logo-transparent-png.png" />
-    <link rel="stylesheet" href="./style/skin/style-switcher.css" />
+    <meta
+      name="twitter:image"
+      content="https://portfolio.iuh-data-science.id.vn/assets/img/prof_pic.jpg"
+    />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='monospace' font-weight='700' font-size='26'%3EVT%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts (Vietnamese-optimized Sans & Monospace) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Theme Skins -->
     <link rel="stylesheet" href="./style/skin/color.css" class="alternate-style" title="color" />
     <link rel="stylesheet" href="./style/skin/color-1.css" class="alternate-style" title="color-1" disabled />
     <link rel="stylesheet" href="./style/skin/color-2.css" class="alternate-style" title="color-2" disabled />
     <link rel="stylesheet" href="./style/skin/color-3.css" class="alternate-style" title="color-3" disabled />
     <link rel="stylesheet" href="./style/skin/color-4.css" class="alternate-style" title="color-4" disabled />
     <link rel="stylesheet" href="./style/skin/color-5.css" class="alternate-style" title="color-5" disabled />
+
+    <!-- Core Styles -->
     <link rel="stylesheet" href="./style/style-home-section.css" />
     <link rel="stylesheet" href="./style/about-section.css" />
     <link rel="stylesheet" href="./style/skills-section.css" />
     <link rel="stylesheet" href="./style/projects-section.css" />
     <link rel="stylesheet" href="./style/achievements-section.css" />
     <link rel="stylesheet" href="./style/contact-section.css" />
+    <link rel="stylesheet" href="./style/skin/style-switcher.css" />
     <link rel="stylesheet" href="./style/responsive.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
-    />
 
-    <title>Trương Văn Thông — Portfolio | Data Science</title>
+    <title>Trương Văn Thông — Portfolio | Data Science &amp; Python</title>
   </head>
   <body>
-    <header>
-      <div class="nav-bar padd-15">
-        <div class="toggle-btn padd-15" aria-label="Mở menu" role="button" tabindex="0">
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("portfolio-theme");
+          var prefersDark =
+            window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+            document.body.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <a href="#main-content" class="skip-link">Chuyển đến nội dung chính</a>
+
+    <!-- Reading Progress Bar -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+
+    <!-- Mobile Sticky Header -->
+    <header class="mobile-header">
+      <div class="nav-bar">
+        <a href="#home" class="mobile-brand">
+          <span class="logo-mark" aria-hidden="true">VT</span>
+          <span>Văn Thông</span>
+        </a>
+        <button
+          type="button"
+          class="toggle-btn"
+          aria-label="Mở menu điều hướng"
+          aria-expanded="false"
+          aria-controls="mobile-nav-menu"
+        >
           <i class="fa-solid fa-bars" aria-hidden="true"></i>
-        </div>
-        <nav class="dropdown_menu" aria-label="Điều hướng chính">
+        </button>
+        <nav class="dropdown_menu" id="mobile-nav-menu" aria-label="Điều hướng di động">
           <ul>
             <li>
-              <a href="#home" class="active"><i class="fa fa-home"></i> Trang chủ</a>
+              <a href="#home" class="nav-link active">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>Trang chủ</span>
+              </a>
             </li>
             <li>
-              <a href="#about"> <i class="fa fa-user"></i> Thông tin</a>
+              <a href="#about" class="nav-link">
+                <i class="fa-solid fa-user" aria-hidden="true"></i>
+                <span>Thông tin</span>
+              </a>
             </li>
             <li>
-              <a href="#skills"> <i class="fa fa-tasks"></i> Kỹ năng</a>
+              <a href="#skills" class="nav-link">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span>Kỹ năng</span>
+              </a>
             </li>
             <li>
-              <a href="#projects"> <i class="fa fa-list"></i> Dự án</a>
+              <a href="#projects" class="nav-link">
+                <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+                <span>Dự án</span>
+              </a>
             </li>
             <li>
-              <a href="#achievements"> <i class="fa fa-briefcase"></i> Thành tựu</a>
+              <a href="#achievements" class="nav-link">
+                <i class="fa-solid fa-award" aria-hidden="true"></i>
+                <span>Thành tựu</span>
+              </a>
             </li>
             <li>
-              <a href="#contact"> <i class="fa fa-comments"></i> Liên hệ</a>
+              <a href="#contact" class="nav-link">
+                <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                <span>Liên hệ</span>
+              </a>
             </li>
           </ul>
         </nav>
       </div>
     </header>
-    <!--Main Container Start-->
-    <div class="main-container">
-      <!--Aside Start-->
-      <aside class="aside" aria-label="Thanh bên">
-        <div class="logo">
-          <a href="#"><span>V</span>ăn <span>T</span>hông</a>
-        </div>
-        <ul class="nav">
-          <li>
-            <a href="#home" class="active"><i class="fa fa-home"></i> Trang chủ</a>
-          </li>
-          <li>
-            <a href="#about"> <i class="fa fa-user"></i> Thông tin</a>
-          </li>
-          <li>
-            <a href="#skills"> <i class="fa fa-tasks"></i> Kỹ năng</a>
-          </li>
-          <li>
-            <a href="#projects"> <i class="fa fa-list"></i> Dự án</a>
-          </li>
-          <li>
-            <a href="#achievements"> <i class="fa fa-briefcase"></i> Thành tựu</a>
-          </li>
-          <li>
-            <a href="#contact"> <i class="fa fa-comments"></i> Liên hệ</a>
-          </li>
-        </ul>
-      </aside>
-      <!--Aside End-->
 
-      <!--Main Content Start-->
-      <main class="main-content">
-        <!--Home Section Start-->
+    <!-- Main Container Start -->
+    <div class="main-container">
+      <!-- Desktop Sidebar Start -->
+      <aside class="aside" aria-label="Điều hướng chính">
+        <div class="aside-top">
+          <div class="logo">
+            <a href="#home">
+              <span class="logo-mark" aria-hidden="true">VT</span>
+              <span class="logo-text">
+                <span class="logo-name">Văn Thông</span>
+                <span class="logo-role">Data Science &amp; AI</span>
+              </span>
+            </a>
+          </div>
+
+          <nav aria-label="Mục lục trang">
+            <ul class="nav">
+              <li>
+                <a href="#home" class="nav-link active">
+                  <i class="fa-solid fa-house" aria-hidden="true"></i>
+                  <span>Trang chủ</span>
+                </a>
+              </li>
+              <li>
+                <a href="#about" class="nav-link">
+                  <i class="fa-solid fa-user" aria-hidden="true"></i>
+                  <span>Thông tin</span>
+                </a>
+              </li>
+              <li>
+                <a href="#skills" class="nav-link">
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <span>Kỹ năng</span>
+                </a>
+              </li>
+              <li>
+                <a href="#projects" class="nav-link">
+                  <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+                  <span>Dự án</span>
+                </a>
+              </li>
+              <li>
+                <a href="#achievements" class="nav-link">
+                  <i class="fa-solid fa-award" aria-hidden="true"></i>
+                  <span>Thành tựu</span>
+                </a>
+              </li>
+              <li>
+                <a href="#contact" class="nav-link">
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                  <span>Liên hệ</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="aside-footer">
+          <div class="aside-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Sẵn sàng nhận việc</span>
+          </div>
+          <div class="aside-socials">
+            <a
+              href="https://github.com/truongvanthong"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+            >
+              <i class="fa-brands fa-github" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/truong-van-thong-b42021273/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+            >
+              <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://www.facebook.com/vanthong2307/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              title="Facebook"
+            >
+              <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+            </a>
+            <a href="mailto:truongvantthong@gmail.com" aria-label="Email" title="Email">
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </aside>
+      <!-- Desktop Sidebar End -->
+
+      <!-- Main Content Start -->
+      <main class="main-content" id="main-content">
+        <!-- Home Section Start -->
         <section class="home section" id="home">
           <div class="container">
-            <div class="row">
-              <div class="home-info padd-15">
-                <h3 class="hello">
-                  Xin chào, tôi tên là <span class="name">Trương Văn Thông</span>
-                </h3>
-                <h3 class="my-profession">
-                  Tôi là
-                  <span class="typing" aria-live="polite"></span>
-                </h3>
-                <p>
-                  Trang web này là không gian tôi chia sẻ những thành tựu và dự án mà tôi đã tham gia.
-                  Hãy cùng nhau khám phá cách tôi sử dụng kỹ thuật tiên tiến và kiến thức sâu sắc về dữ liệu.
-                  Tôi mong được kết nối và hợp tác với bạn trên những dự án thú vị và mang tính đổi mới!
+            <div class="home-grid">
+              <div class="home-info">
+                <div class="hero-badge">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span>Data Science · Python · RAG / LLM</span>
+                </div>
+
+                <h1 class="hero-greeting">
+                  Xin chào, tôi là <br />
+                  <span class="name">Trương Văn Thông</span>
+                </h1>
+
+                <p class="my-profession">
+                  <span>Định hướng:</span>
+                  <span class="typing-wrap">
+                    <span class="typing" aria-live="polite">Data Engineer / Kỹ sư dữ liệu</span>
+                  </span>
                 </p>
-                <div class="st-social-link">
-                  <a href="https://portfolio.iuh-data-science.id.vn/" class="st-social-btn" target="_blank" rel="noopener">
-                    <span class="st-social-icon"><i class="fa fa-globe icon-color"></i></span>
-                    <span class="st-icon-name">Portfolio</span>
+
+                <p class="home-desc">
+                  Trang web này là không gian tôi chia sẻ những thành tựu và dự án thực tế về
+                  khoa học dữ liệu, kỹ thuật pipeline ETL và hệ thống AI/RAG. Tôi luôn sẵn sàng kết
+                  nối và đồng hành cùng bạn trên những sản phẩm công nghệ mang lại giá trị thực tiễn.
+                </p>
+
+                <div class="hero-actions">
+                  <a href="#contact" class="btn">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    <span>Liên hệ với tôi</span>
                   </a>
-                  <a href="https://github.com/truongvanthong" class="st-social-btn" target="_blank" rel="noopener">
-                    <span class="st-social-icon"><i class="fab fa-github icon-color"></i></span>
-                    <span class="st-icon-name">Github</span>
-                  </a>
-                  <a href="https://www.linkedin.com/in/truong-van-thong-b42021273/" class="st-social-btn" target="_blank" rel="noopener">
-                    <span class="st-social-icon"><i class="fab fa-linkedin icon-color"></i></span>
-                    <span class="st-icon-name">LinkedIn</span>
-                  </a>
-                  <a href="https://www.facebook.com/vanthong2307/" class="st-social-btn" target="_blank" rel="noopener">
-                    <span class="st-social-icon"><i class="fab fa-facebook-f"></i></span>
-                    <span class="st-icon-name">Facebook</span>
-                  </a>
-                  <a href="mailto:truongvantthong@gmail.com" class="st-social-btn icon-color">
-                    <span class="st-social-icon"><i class="fa fa-envelope"></i></span>
-                    <span class="st-icon-name">Email</span>
+                  <a
+                    href="./assets/CV/Truong-Van-Thong-CV-Python Development.pdf"
+                    class="btn btn-outline"
+                    download
+                  >
+                    <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
+                    <span>Tải CV (PDF)</span>
                   </a>
                 </div>
-                <a href="#contact" class="btn hire-me">Liên hệ với tôi</a>
-              </div>
-              <div class="home-img padd-15">
-                <img class="padd-5" src="./assets/img/prof_pic.jpg" alt="Chân dung Trương Văn Thông" loading="lazy" />
-              </div>
-            </div>
-          </div>
-        </section>
-        <!--Home Section End-->
 
-        <!--About Section Start-->
-        <section class="about section" id="about">
-          <div class="container">
-            <div class="row">
-              <div class="section-title">
-                <h2>Thông tin cá nhân</h2>
-              </div>
-            </div>
-            <div class="row">
-              <div class="about-content padd-15">
-                <div class="row"></div>
-                <div class="row">
-                  <div class="personal-info padd-15">
-                    <div class="row">
-                      <div class="info-item padd-15">
-                        <p>Ngày sinh:&nbsp; <span>23 tháng 7, 2002</span></p>
-                      </div>
-                      <div class="info-item padd-15">
-                        <p>Ngôn ngữ:&nbsp; <span>Tiếng Anh</span></p>
-                      </div>
-                      <div class="info-item padd-15">
-                        <p>Mạng xã hội:&nbsp;
-                          <span><a href="https://facebook.com/vanthong2307" target="_blank" rel="noopener">Trương Văn Thông</a></span>
-                        </p>
-                      </div>
-                      <div class="info-item padd-15">
-                        <p>Email:&nbsp;<span><a href="mailto:truongvantthong@gmail.com">truongvantthong@gmail.com</a></span></p>
-                      </div>
-                      <div class="info-item padd-15">
-                        <p>Chuyên ngành:&nbsp; <span>Data Science</span></p>
-                      </div>
-                      <div class="info-item padd-15">
-                        <p>Số điện thoại:&nbsp; <span>+84 354 257 974</span></p>
-                      </div>
-                      <div class="info-item padd-15">
-                        <p>Địa chỉ:&nbsp; <span>Gò Vấp, TP.Hồ Chí Minh</span></p>
-                      </div>
-                      <div class="info-item padd-15">
-                        <p>Trạng thái:&nbsp; <span>Sẵn sàng nhận việc</span></p>
-                      </div>
-                    </div>
-                    <div class="row">
-                      <div class="buttons padd-15">
-                        <a href="./assets/CV/Truong-Van-Thong-CV-Python Development.pdf" class="btn" download>Tải CV</a>
-                        <a href="#contact" class="btn hire-me">Liên hệ</a>
-                      </div>
-                    </div>
+                <div class="st-social-link" aria-label="Liên kết mạng xã hội">
+                  <a
+                    href="https://github.com/truongvanthong"
+                    class="st-social-btn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/truong-van-thong-b42021273/"
+                    class="st-social-btn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-brands fa-linkedin-in" aria-hidden="true"></i>
+                    <span>LinkedIn</span>
+                  </a>
+                  <a
+                    href="https://www.facebook.com/vanthong2307/"
+                    class="st-social-btn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                    <span>Facebook</span>
+                  </a>
+                  <a
+                    href="https://portfolio.iuh-data-science.id.vn/"
+                    class="st-social-btn"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-solid fa-globe" aria-hidden="true"></i>
+                    <span>Portfolio</span>
+                  </a>
+                  <a href="mailto:truongvantthong@gmail.com" class="st-social-btn">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    <span>Email</span>
+                  </a>
+                </div>
+
+                <div class="hero-highlights">
+                  <div class="highlight-item">
+                    <span class="highlight-value">3.30 / 4.00</span>
+                    <span class="highlight-label">GPA · Data Science (IUH)</span>
                   </div>
-                  <div class="skill-basic padd-15">
-                    <div class="row">
-                      <div class="skill-item padd-15">
-                        <h5>SQL</h5>
-                        <div class="progress"><div class="progress-in" style="width: 70%"></div><div class="skill-percent">70%</div></div>
-                      </div>
-                      <div class="skill-item padd-15">
-                        <h5>PYTHON</h5>
-                        <div class="progress"><div class="progress-in" style="width: 90%"></div><div class="skill-percent">90%</div></div>
-                      </div>
-                      <div class="skill-item padd-15">
-                        <h5>FASTAPI</h5>
-                        <div class="progress"><div class="progress-in" style="width: 80%"></div><div class="skill-percent">80%</div></div>
-                      </div>
-                      <div class="skill-item padd-15">
-                        <h5>LANGCHAIN</h5>
-                        <div class="progress"><div class="progress-in" style="width: 75%"></div><div class="skill-percent">75%</div></div>
-                      </div>
-                    </div>
+                  <div class="highlight-item">
+                    <span class="highlight-value">FAIR 2024</span>
+                    <span class="highlight-label">Công bố nghiên cứu RAG/LLM</span>
+                  </div>
+                  <div class="highlight-item">
+                    <span class="highlight-value">4+ Dự án</span>
+                    <span class="highlight-label">Airflow · FastAPI · AI Chatbot</span>
                   </div>
                 </div>
-
-                <div class="row">
-                  <div class="education padd-15">
-                    <h3 class="title">Học vấn</h3>
-                    <div class="row">
-                      <div class="timeline-box padd-15">
-                        <div class="timeline shadow-dark">
-                          <div class="timeline-item">
-                            <div class="circle-dot"></div>
-                            <h3 class="timeline-date"><i class="fa fa-calendar"></i>&nbsp; 2020 - 2025</h3>
-                            <h4 class="timeline-title">Đại học Công nghiệp TP.HCM (IUH) – Data Science</h4>
-                            <p class="timeline-text">GPA: 3.30/4.00</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="experience padd-15">
-                    <h3 class="title">Kinh nghiệm</h3>
-                    <div class="row">
-                      <div class="timeline-box padd-15">
-                        <div class="timeline shadow-dark">
-                          <div class="timeline-item">
-                            <div class="circle-dot"></div>
-                            <h3 class="timeline-date"><i class="fa fa-calendar"></i>&nbsp; 07/2024 - 12/2024</h3>
-                            <h4 class="timeline-title">Python Development — VI NA YOUNG SPACE JSC</h4>
-                            <ul class="timeline-text" style="list-style: disc; padding-left: 1.2rem;">
-                              <li>Phát triển pipeline xử lý dữ liệu và công cụ quản lý dữ liệu bằng Python.</li>
-                              <li>Tối ưu truy vấn cơ sở dữ liệu, cải thiện hiệu năng và độ tin cậy.</li>
-                              <li>Viết tài liệu kỹ thuật và hỗ trợ các dự án tự động hóa, bao gồm hệ thống ChatAI.</li>
-                            </ul>
-                          </div>
-                          <div class="timeline-item">
-                            <div class="circle-dot"></div>
-                            <h3 class="timeline-date"><i class="fa fa-calendar"></i>&nbsp; 08/2024 - 05/2025</h3>
-                            <h4 class="timeline-title">Teacher Robotic &amp; Scratch — MindX Technology School</h4>
-                            <ul class="timeline-text" style="list-style: disc; padding-left: 1.2rem;">
-                              <li>Giảng dạy robotics dùng VEXcode GO.</li>
-                              <li>Giảng dạy lập trình game bằng Scratch.</li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-          </div>
-        </section>
-        <!--About Section End-->
-
-        <!--Skill Section Start-->
-        <section class="skills section" id="skills">
-          <div class="container">
-            <div class="row">
-              <div class="section-title padd-15"><h2>Kỹ năng</h2></div>
-            </div>
-            <div class="row">
-              <div class="skills-item padd-15">
-                <div class="skills-item-inner">
-                  <div class="icon"><i class="fa fa-laptop-code"></i></div>
-                  <h4>Lập trình</h4>
-                  <p>Python, SQL, FastAPI, LangChain, Hugging Face Transformers.</p>
-                </div>
-              </div>
-              <div class="skills-item padd-15">
-                <div class="skills-item-inner">
-                  <div class="icon"><i class="fa fa-database"></i></div>
-                  <h4>SQL &amp; Cơ sở dữ liệu</h4>
-                  <p>MySQL, PostgreSQL, MongoDB; dữ liệu vector (QdrantDB).</p>
-                </div>
-              </div>
-              <div class="skills-item padd-15">
-                <div class="skills-item-inner">
-                  <div class="icon"><i class="fa fa-truck-ramp-box"></i></div>
-                  <h4>ETL (Extract, Transform, Load)</h4>
-                  <p>Thiết kế và triển khai quy trình ETL, xử lý dữ liệu quy mô nhỏ đến vừa.</p>
-                </div>
-              </div>
-              <div class="skills-item padd-15">
-                <div class="skills-item-inner">
-                  <div class="icon"><i class="fa fa-gear"></i></div>
-                  <h4>Hệ thống ChatAI</h4>
-                  <p>Kiến trúc ChatAI, RAG; OpenAI, Google Gemini, LangChain.</p>
-                </div>
-              </div>
-              <div class="skills-item padd-15">
-                <div class="skills-item-inner">
-                  <div class="icon"><i class="fa fa-file"></i></div>
-                  <h4>Tin học văn phòng</h4>
-                  <p>Word, Excel, PowerPoint và công cụ cộng tác.</p>
-                </div>
-              </div>
-              <div class="skills-item padd-15">
-                <div class="skills-item-inner">
-                  <div class="icon"><i class="fa fa-user-check"></i></div>
-                  <h4>Kỹ năng mềm</h4>
-                  <p>Làm việc nhóm/độc lập, giao tiếp, giải quyết vấn đề, chịu áp lực.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <!--Skill Section End-->
-
-        <!--Project Section Start-->
-        <section class="projects section" id="projects">
-          <div class="container">
-            <div class="row">
-              <div class="section-title padd-15"><h2>Dự án</h2></div>
-            </div>
-            <div class="row">
-              <!--Project item: Airflow-->
-              <div class="projects-item padd-15">
-                <div class="projects-item-inner">
-                  <div class="icon"><i class="fa fa-diagram-project"></i></div>
-                  <h4>
-                    <a href="https://github.com/truongvanthong/Data-pipeline-with-airflow" target="_blank" rel="noopener">Data Pipeline with Airflow</a>
-                  </h4>
-                  <p>Phát triển data pipeline bằng Python, Docker, QdrantDB, MongoDB và Airflow để tự động hóa quy trình xử lý dữ liệu.</p>
-                </div>
               </div>
 
-              <!--Project item: ChatBot IUH KHDL-->
-              <div class="projects-item padd-15">
-                <div class="projects-item-inner">
-                  <div class="icon"><i class="fa fa-diagram-project"></i></div>
-                  <h4>
-                    <a href="https://github.com/truongvanthong/ChatBot_IUH_KHDL" target="_blank" rel="noopener">ChatBot IUH KHDL</a>
-                  </h4>
-                  <p>Chatbot cung cấp thông tin về chương trình KH Dữ liệu tại IUH. Tech stack: Python, RAG, LangChain, HF Transformers, Google Gemini API, FastAPI.</p>
-                </div>
-              </div>
-
-              <!--Project item: Django Smart Shopping-->
-              <div class="projects-item padd-15">
-                <div class="projects-item-inner">
-                  <div class="icon"><i class="fa fa-diagram-project"></i></div>
-                  <h4>
-                    <a href="https://github.com/truongvanthong/Django_Smart_Shopping" target="_blank" rel="noopener">Django Smart Shopping</a>
-                  </h4>
-                  <p>Web app tối ưu chi tiêu mua sắm (Django, PostgreSQL). Tính năng: so sánh giá, danh sách gợi ý, OCR hóa đơn (Tesseract), engine khuyến nghị.</p>
-                </div>
-              </div>
-
-              <!-- (Optional) Data Analyst LLMs -->
-              <div class="projects-item padd-15">
-                <div class="projects-item-inner">
-                  <div class="icon"><i class="fa fa-diagram-project"></i></div>
-                  <h4>
-                    <a href="https://github.com/truongvanthong/Data_Analyst_LLMs" target="_blank" rel="noopener">Data Analyst LLMs</a>
-                  </h4>
-                  <p>Ứng dụng Streamlit cho phép tải dữ liệu, đặt câu hỏi, khám phá tương tác và nhận insight tự động.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <!--Project Section End-->
-
-        <!--Achievements Section Start-->
-        <section class="achievements section" id="achievements">
-          <div class="container">
-            <div class="row"><div class="section-title padd-15"><h2>Thành tựu</h2></div></div>
-            <div class="row">
-              <div class="achievements-heading padd-15"><h2>Công bố/Khen thưởng</h2></div>
-            </div>
-            <div class="row">
-              <div class="achievements-item padd-15">
-                <div class="achievements-item-inner shadow-dark">
-                  <div class="achievements-img" style="padding: 1rem;">
-                    <p><strong>FAIR 2024, Hà Nội — 08/2024:</strong> Nghiên cứu "Student Learning Support System Using Retrieval-Augmented Generation Combined with Large Language Model" được chấp nhận trình bày.</p>
+              <div class="home-img">
+                <div class="portrait-frame">
+                  <img
+                    src="./assets/img/prof_pic.jpg"
+                    alt="Ảnh chân dung Trương Văn Thông"
+                    width="360"
+                    height="414"
+                    fetchpriority="high"
+                  />
+                  <div class="portrait-float-badge">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span>TP. Hồ Chí Minh, Việt Nam</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
-        <!--Achievements Section End-->
+        <!-- Home Section End -->
 
-        <!--Contact Us Section Start-->
-        <section class="contact section" id="contact">
+        <!-- About Section Start -->
+        <section class="about section reveal" id="about">
           <div class="container">
-            <div class="row"><div class="section-title padd-15"><h2>Liên hệ</h2></div></div>
-            <h3 class="contact-title padd-15">BẠN CÓ CÂU HỎI NÀO KHÔNG?</h3>
-            <h4 class="contact-sub-title padd-15">HÃY LIÊN HỆ VỚI TÔI!</h4>
-            <div class="row">
-              <div class="contact-info-item padd-15">
-                <div class="icon"><i class="fa fa-phone"></i></div>
+            <div class="section-header section-title">
+              <span class="section-eyebrow">01 · Giới thiệu</span>
+              <h2>Thông tin cá nhân</h2>
+              <p class="section-subtitle">
+                Nền tảng học thuật, kỹ năng cốt lõi và kinh nghiệm thực tế trong phát triển Python,
+                xử lý dữ liệu và giảng dạy công nghệ.
+              </p>
+            </div>
+
+            <div class="about-top-grid">
+              <!-- Personal Info Card -->
+              <div class="about-card">
+                <h3 class="card-heading">
+                  <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+                  <span>Hồ sơ tóm tắt</span>
+                </h3>
+                <div class="personal-info-grid">
+                  <div class="info-item">
+                    <span class="info-label">Ngày sinh</span>
+                    <span class="info-value">23 tháng 7, 2002</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Chuyên ngành</span>
+                    <span class="info-value">Data Science</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Email</span>
+                    <span class="info-value">
+                      <a href="mailto:truongvantthong@gmail.com">truongvantthong@gmail.com</a>
+                    </span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Số điện thoại</span>
+                    <span class="info-value">
+                      <a href="tel:+84354257974">+84 354 257 974</a>
+                    </span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Địa chỉ</span>
+                    <span class="info-value">Gò Vấp, TP. Hồ Chí Minh</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Ngôn ngữ</span>
+                    <span class="info-value">Tiếng Việt, Tiếng Anh</span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Mạng xã hội</span>
+                    <span class="info-value">
+                      <a
+                        href="https://facebook.com/vanthong2307"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Trương Văn Thông
+                      </a>
+                    </span>
+                  </div>
+                  <div class="info-item">
+                    <span class="info-label">Trạng thái</span>
+                    <span class="status-pill">
+                      <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                      Sẵn sàng nhận việc
+                    </span>
+                  </div>
+                </div>
+                <div class="about-actions">
+                  <a
+                    href="./assets/CV/Truong-Van-Thong-CV-Python Development.pdf"
+                    class="btn"
+                    download
+                  >
+                    <i class="fa-solid fa-download" aria-hidden="true"></i>
+                    <span>Tải CV</span>
+                  </a>
+                  <a href="#contact" class="btn btn-outline">
+                    <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                    <span>Liên hệ</span>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Core Proficiency Card -->
+              <div class="about-card">
+                <h3 class="card-heading">
+                  <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
+                  <span>Năng lực cốt lõi</span>
+                </h3>
+                <div class="skill-bars">
+                  <div class="skill-item">
+                    <div class="skill-item-head">
+                      <h5>Python</h5>
+                      <span class="skill-percent">90%</span>
+                    </div>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Mức độ thành thạo Python"
+                      aria-valuenow="90"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-in" data-width="90%"></div>
+                    </div>
+                  </div>
+
+                  <div class="skill-item">
+                    <div class="skill-item-head">
+                      <h5>FastAPI</h5>
+                      <span class="skill-percent">80%</span>
+                    </div>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Mức độ thành thạo FastAPI"
+                      aria-valuenow="80"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-in" data-width="80%"></div>
+                    </div>
+                  </div>
+
+                  <div class="skill-item">
+                    <div class="skill-item-head">
+                      <h5>LangChain &amp; RAG</h5>
+                      <span class="skill-percent">75%</span>
+                    </div>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Mức độ thành thạo LangChain"
+                      aria-valuenow="75"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-in" data-width="75%"></div>
+                    </div>
+                  </div>
+
+                  <div class="skill-item">
+                    <div class="skill-item-head">
+                      <h5>SQL &amp; Database</h5>
+                      <span class="skill-percent">70%</span>
+                    </div>
+                    <div
+                      class="progress"
+                      role="progressbar"
+                      aria-label="Mức độ thành thạo SQL"
+                      aria-valuenow="70"
+                      aria-valuemin="0"
+                      aria-valuemax="100"
+                    >
+                      <div class="progress-in" data-width="70%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Education & Experience Timelines -->
+            <div class="timeline-grid">
+              <div class="timeline-column">
+                <div class="about-card">
+                  <h3 class="card-heading">
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                    <span>Học vấn</span>
+                  </h3>
+                  <div class="timeline">
+                    <div class="timeline-item">
+                      <div class="circle-dot" aria-hidden="true"></div>
+                      <span class="timeline-date">
+                        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                        2020 - 2025
+                      </span>
+                      <h4 class="timeline-title">Cử nhân Khoa học Dữ liệu (Data Science)</h4>
+                      <p class="timeline-org">Đại học Công nghiệp TP.HCM (IUH)</p>
+                      <p class="timeline-text">
+                        Tập trung vào xử lý dữ liệu lớn, học máy, xây dựng đường ống ETL và ứng
+                        dụng mô hình ngôn ngữ lớn (LLM / RAG) trong các bài toán thực tiễn.
+                      </p>
+                      <div class="gpa-badge">
+                        <i class="fa-solid fa-star" aria-hidden="true"></i>
+                        <span>GPA: 3.30 / 4.00</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-column">
+                <div class="about-card">
+                  <h3 class="card-heading">
+                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
+                    <span>Kinh nghiệm làm việc</span>
+                  </h3>
+                  <div class="timeline">
+                    <div class="timeline-item">
+                      <div class="circle-dot" aria-hidden="true"></div>
+                      <span class="timeline-date">
+                        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                        07/2024 - 12/2024
+                      </span>
+                      <h4 class="timeline-title">Python Development</h4>
+                      <p class="timeline-org">VI NA YOUNG SPACE JSC</p>
+                      <ul class="timeline-list">
+                        <li>
+                          Phát triển pipeline xử lý dữ liệu và công cụ quản lý dữ liệu bằng Python.
+                        </li>
+                        <li>
+                          Tối ưu truy vấn cơ sở dữ liệu, cải thiện hiệu năng và độ tin cậy của hệ
+                          thống.
+                        </li>
+                        <li>
+                          Viết tài liệu kỹ thuật và hỗ trợ các dự án tự động hóa, bao gồm hệ thống
+                          ChatAI.
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div class="timeline-item">
+                      <div class="circle-dot" aria-hidden="true"></div>
+                      <span class="timeline-date">
+                        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                        08/2024 - 05/2025
+                      </span>
+                      <h4 class="timeline-title">Teacher Robotic &amp; Scratch</h4>
+                      <p class="timeline-org">MindX Technology School</p>
+                      <ul class="timeline-list">
+                        <li>Giảng dạy robotics sử dụng nền tảng VEXcode GO.</li>
+                        <li>Giảng dạy tư duy lập trình và phát triển game bằng Scratch.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- About Section End -->
+
+        <!-- Skills Section Start -->
+        <section class="skills section reveal" id="skills">
+          <div class="container">
+            <div class="section-header section-title">
+              <span class="section-eyebrow">02 · Chuyên môn</span>
+              <h2>Kỹ năng</h2>
+              <p class="section-subtitle">
+                Hệ sinh thái công nghệ tôi sử dụng để thiết kế pipeline dữ liệu, xây dựng API và
+                triển khai các ứng dụng AI thực tế.
+              </p>
+            </div>
+
+            <div class="skills-grid">
+              <article class="skills-card">
+                <div class="icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
+                <h4>Lập trình</h4>
+                <p>Phát triển ứng dụng backend, xử lý dữ liệu và tích hợp mô hình AI với Python.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">Python</span>
+                  <span class="skill-tag">SQL</span>
+                  <span class="skill-tag">FastAPI</span>
+                  <span class="skill-tag">LangChain</span>
+                  <span class="skill-tag">HF Transformers</span>
+                </div>
+              </article>
+
+              <article class="skills-card">
+                <div class="icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+                <h4>SQL &amp; Cơ sở dữ liệu</h4>
+                <p>Thiết kế lược đồ, tối ưu truy vấn trên CSDL quan hệ, NoSQL và Vector DB.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">MySQL</span>
+                  <span class="skill-tag">PostgreSQL</span>
+                  <span class="skill-tag">MongoDB</span>
+                  <span class="skill-tag">QdrantDB</span>
+                </div>
+              </article>
+
+              <article class="skills-card">
+                <div class="icon">
+                  <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
+                </div>
+                <h4>ETL (Extract, Transform, Load)</h4>
+                <p>Thiết kế và triển khai quy trình ETL tự động, xử lý dữ liệu quy mô nhỏ đến vừa.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">Apache Airflow</span>
+                  <span class="skill-tag">Docker</span>
+                  <span class="skill-tag">Data Pipeline</span>
+                  <span class="skill-tag">Automation</span>
+                </div>
+              </article>
+
+              <article class="skills-card">
+                <div class="icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+                <h4>Hệ thống ChatAI &amp; RAG</h4>
+                <p>Xây dựng kiến trúc ChatAI kết hợp truy xuất tri thức (RAG) và LLM hiện đại.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">RAG</span>
+                  <span class="skill-tag">OpenAI</span>
+                  <span class="skill-tag">Google Gemini</span>
+                  <span class="skill-tag">LangChain</span>
+                </div>
+              </article>
+
+              <article class="skills-card">
+                <div class="icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div>
+                <h4>Tin học văn phòng</h4>
+                <p>Báo cáo số liệu, trình bày trực quan và làm việc hiệu quả trên các bộ công cụ cộng tác.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">Word</span>
+                  <span class="skill-tag">Excel</span>
+                  <span class="skill-tag">PowerPoint</span>
+                  <span class="skill-tag">Documentation</span>
+                </div>
+              </article>
+
+              <article class="skills-card">
+                <div class="icon"><i class="fa-solid fa-user-check" aria-hidden="true"></i></div>
+                <h4>Kỹ năng mềm</h4>
+                <p>Linh hoạt trong làm việc nhóm lẫn độc lập, truyền đạt rõ ràng và thích nghi tốt.</p>
+                <div class="skill-tags">
+                  <span class="skill-tag">Teamwork</span>
+                  <span class="skill-tag">Giao tiếp</span>
+                  <span class="skill-tag">Giải quyết vấn đề</span>
+                  <span class="skill-tag">Chịu áp lực</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <!-- Skills Section End -->
+
+        <!-- Projects Section Start -->
+        <section class="projects section reveal" id="projects">
+          <div class="container">
+            <div class="section-header section-title">
+              <span class="section-eyebrow">03 · Sản phẩm</span>
+              <h2>Dự án tiêu biểu</h2>
+              <p class="section-subtitle">
+                Một số dự án mã nguồn mở tiêu biểu về data pipeline, chatbot RAG, ứng dụng web và
+                phân tích dữ liệu bằng LLM.
+              </p>
+            </div>
+
+            <div class="projects-grid">
+              <!-- Project 1: Airflow -->
+              <article class="project-card">
+                <div class="project-card-top">
+                  <div class="project-icon">
+                    <i class="fa-solid fa-gears" aria-hidden="true"></i>
+                  </div>
+                  <span class="project-category">Data Pipeline</span>
+                </div>
+                <h3 class="project-title">
+                  <a
+                    href="https://github.com/truongvanthong/Data-pipeline-with-airflow"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Data Pipeline with Airflow
+                  </a>
+                </h3>
+                <p class="project-desc">
+                  Phát triển data pipeline hoàn chỉnh bằng Python, Docker, QdrantDB, MongoDB và
+                  Apache Airflow để tự động hóa quy trình thu thập, biến đổi và lưu trữ dữ liệu.
+                </p>
+                <div class="project-tech">
+                  <span>Python</span>
+                  <span>Apache Airflow</span>
+                  <span>Docker</span>
+                  <span>QdrantDB</span>
+                  <span>MongoDB</span>
+                </div>
+                <div class="project-footer">
+                  <a
+                    href="https://github.com/truongvanthong/Data-pipeline-with-airflow"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>Xem mã nguồn trên GitHub</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Project 2: ChatBot IUH KHDL -->
+              <article class="project-card">
+                <div class="project-card-top">
+                  <div class="project-icon">
+                    <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                  </div>
+                  <span class="project-category">RAG &amp; LLM</span>
+                </div>
+                <h3 class="project-title">
+                  <a
+                    href="https://github.com/truongvanthong/ChatBot_IUH_KHDL"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    ChatBot IUH KHDL
+                  </a>
+                </h3>
+                <p class="project-desc">
+                  Chatbot tư vấn và cung cấp thông tin chi tiết về chương trình Khoa học Dữ liệu tại
+                  IUH, ứng dụng kiến trúc RAG kết hợp mô hình ngôn ngữ lớn.
+                </p>
+                <div class="project-tech">
+                  <span>Python</span>
+                  <span>RAG</span>
+                  <span>LangChain</span>
+                  <span>HF Transformers</span>
+                  <span>Gemini API</span>
+                  <span>FastAPI</span>
+                </div>
+                <div class="project-footer">
+                  <a
+                    href="https://github.com/truongvanthong/ChatBot_IUH_KHDL"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>Xem mã nguồn trên GitHub</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Project 3: Django Smart Shopping -->
+              <article class="project-card">
+                <div class="project-card-top">
+                  <div class="project-icon">
+                    <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+                  </div>
+                  <span class="project-category">Web &amp; OCR</span>
+                </div>
+                <h3 class="project-title">
+                  <a
+                    href="https://github.com/truongvanthong/Django_Smart_Shopping"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Django Smart Shopping
+                  </a>
+                </h3>
+                <p class="project-desc">
+                  Ứng dụng web hỗ trợ tối ưu chi tiêu mua sắm với tính năng so sánh giá, danh sách
+                  gợi ý thông minh, nhận diện hóa đơn OCR (Tesseract) và engine khuyến nghị.
+                </p>
+                <div class="project-tech">
+                  <span>Django</span>
+                  <span>PostgreSQL</span>
+                  <span>Tesseract OCR</span>
+                  <span>Recommender</span>
+                </div>
+                <div class="project-footer">
+                  <a
+                    href="https://github.com/truongvanthong/Django_Smart_Shopping"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>Xem mã nguồn trên GitHub</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Project 4: Data Analyst LLMs -->
+              <article class="project-card">
+                <div class="project-card-top">
+                  <div class="project-icon">
+                    <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+                  </div>
+                  <span class="project-category">AI Analytics</span>
+                </div>
+                <h3 class="project-title">
+                  <a
+                    href="https://github.com/truongvanthong/Data_Analyst_LLMs"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Data Analyst LLMs
+                  </a>
+                </h3>
+                <p class="project-desc">
+                  Ứng dụng Streamlit cho phép người dùng tải tập dữ liệu lên, đặt câu hỏi bằng ngôn
+                  ngữ tự nhiên, khám phá trực quan tương tác và nhận insight tự động từ LLM.
+                </p>
+                <div class="project-tech">
+                  <span>Python</span>
+                  <span>Streamlit</span>
+                  <span>LLMs</span>
+                  <span>Data Analysis</span>
+                </div>
+                <div class="project-footer">
+                  <a
+                    href="https://github.com/truongvanthong/Data_Analyst_LLMs"
+                    class="project-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <i class="fa-brands fa-github" aria-hidden="true"></i>
+                    <span>Xem mã nguồn trên GitHub</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <!-- Projects Section End -->
+
+        <!-- Achievements Section Start -->
+        <section class="achievements section reveal" id="achievements">
+          <div class="container">
+            <div class="section-header section-title">
+              <span class="section-eyebrow">04 · Công bố &amp; Khen thưởng</span>
+              <h2>Thành tựu</h2>
+              <p class="section-subtitle">
+                Hoạt động nghiên cứu khoa học và công bố học thuật trong lĩnh vực AI &amp; LLM.
+              </p>
+            </div>
+
+            <article class="achievement-card">
+              <div class="achievement-badge-icon" aria-hidden="true">
+                <i class="fa-solid fa-book-open"></i>
+              </div>
+              <div>
+                <div class="achievement-meta">
+                  <span class="achievement-pill">
+                    <i class="fa-solid fa-award" aria-hidden="true"></i>
+                    FAIR 2024 · Accepted Paper
+                  </span>
+                  <span class="achievement-pill achievement-pill--neutral">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    Hà Nội
+                  </span>
+                  <span class="achievement-pill achievement-pill--neutral">
+                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                    08/2024
+                  </span>
+                </div>
+                <h3 class="achievement-title">
+                  “Student Learning Support System Using Retrieval-Augmented Generation Combined
+                  with Large Language Model”
+                </h3>
+                <p class="achievement-desc">
+                  Bài báo nghiên cứu khoa học được chấp nhận trình bày tại Hội nghị Khoa học Quốc
+                  gia lần thứ XVII — Nghiên cứu cơ bản và ứng dụng Công nghệ thông tin (FAIR 2024),
+                  tập trung vào hệ thống hỗ trợ học tập cho sinh viên bằng kiến trúc RAG kết hợp mô
+                  hình ngôn ngữ lớn.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+        <!-- Achievements Section End -->
+
+        <!-- Contact Section Start -->
+        <section class="contact section reveal" id="contact">
+          <div class="container">
+            <div class="section-header section-title">
+              <span class="section-eyebrow">05 · Kết nối</span>
+              <h2>Liên hệ</h2>
+              <p class="section-subtitle">
+                Bạn có câu hỏi, cơ hội hợp tác hoặc vị trí phù hợp? Hãy gửi tin nhắn hoặc liên hệ
+                trực tiếp qua các kênh bên dưới.
+              </p>
+            </div>
+
+            <div class="contact-cards">
+              <div class="contact-info-card">
+                <div class="icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
                 <h4>Số điện thoại</h4>
-                <p>+84 354 257 974</p>
+                <p><a href="tel:+84354257974">+84 354 257 974</a></p>
               </div>
-              <div class="contact-info-item padd-15">
-                <div class="icon"><i class="fa fa-map-marker-alt"></i></div>
+              <div class="contact-info-card">
+                <div class="icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
                 <h4>Khu vực</h4>
-                <p>Gò Vấp, TP.HCM</p>
+                <p>Gò Vấp, TP. Hồ Chí Minh</p>
               </div>
-              <div class="contact-info-item padd-15">
-                <div class="icon"><i class="fa fa-envelope"></i></div>
+              <div class="contact-info-card">
+                <div class="icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
                 <h4>Email</h4>
                 <p><a href="mailto:truongvantthong@gmail.com">truongvantthong@gmail.com</a></p>
               </div>
-              <div class="contact-info-item padd-15">
-                <div class="icon"><i class="fa fa-globe-europe"></i></div>
+              <div class="contact-info-card">
+                <div class="icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
                 <h4>Website</h4>
-                <p><a href="https://portfolio.iuh-data-science.id.vn/" target="_blank" rel="noopener">portfolio.iuh-data-science.id.vn</a></p>
+                <p>
+                  <a
+                    href="https://portfolio.iuh-data-science.id.vn/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    portfolio.iuh-data-science.id.vn
+                  </a>
+                </p>
               </div>
             </div>
 
-            <h3 class="contact-title padd-15">GỬI TIN NHẮN CHO TÔI</h3>
-            <div class="row">
-              <form class="contact-form padd-15" action="https://api.web3forms.com/submit" method="POST">
+            <div class="contact-form-card">
+              <div class="contact-form-header">
+                <h3>Gửi tin nhắn cho tôi</h3>
+                <p>Tôi thường phản hồi trong vòng 24 giờ.</p>
+              </div>
+
+              <form
+                class="contact-form"
+                id="contactForm"
+                action="https://api.web3forms.com/submit"
+                method="POST"
+              >
                 <input type="hidden" name="access_key" value="d1b087f6-5a73-421e-bb95-08c69204c483" />
-                <div class="row">
-                  <div class="form-item col-6 padd-15">
-                    <div class="form-group">
-                      <label for="name" class="sr-only">Tên</label>
-                      <input type="text" class="form-control" placeholder="Tên của bạn" id="name" name="name" required aria-describedby="name-help" />
-                      <div id="name-help" class="sr-only">Nhập tên đầy đủ của bạn</div>
-                    </div>
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  class="sr-only"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="name" class="form-label">Họ và tên</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Nhập tên của bạn"
+                      id="name"
+                      name="name"
+                      autocomplete="name"
+                      required
+                    />
                   </div>
-                  <div class="form-item col-6 padd-15">
-                    <div class="form-group">
-                      <label for="email" class="sr-only">Email</label>
-                      <input type="email" class="form-control" placeholder="Email của bạn" id="email" name="email" required aria-describedby="email-help" />
-                      <div id="email-help" class="sr-only">Nhập địa chỉ email hợp lệ</div>
-                    </div>
+                  <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      placeholder="example@domain.com"
+                      id="email"
+                      name="email"
+                      autocomplete="email"
+                      required
+                    />
                   </div>
                 </div>
-                <div class="row">
-                  <div class="form-item col-12 padd-15">
-                    <div class="form-group">
-                      <label for="subject" class="sr-only">Chủ đề</label>
-                      <input type="text" class="form-control" placeholder="Chủ đề tin nhắn" id="subject" name="subject" required aria-describedby="subject-help" />
-                      <div id="subject-help" class="sr-only">Nhập chủ đề cho tin nhắn của bạn</div>
-                    </div>
-                  </div>
+
+                <div class="form-group">
+                  <label for="subject" class="form-label">Chủ đề</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    placeholder="Chủ đề tin nhắn"
+                    id="subject"
+                    name="subject"
+                    required
+                  />
                 </div>
-                <div class="row">
-                  <div class="form-item col-12 padd-15">
-                    <div class="form-group">
-                      <label for="message" class="sr-only">Nội dung</label>
-                      <textarea name="message" class="form-control" id="message" cols="30" rows="6" placeholder="Nội dung tin nhắn" required aria-describedby="message-help"></textarea>
-                      <div id="message-help" class="sr-only">Nhập nội dung chi tiết tin nhắn của bạn</div>
-                    </div>
-                  </div>
+
+                <div class="form-group">
+                  <label for="message" class="form-label">Nội dung</label>
+                  <textarea
+                    name="message"
+                    class="form-control"
+                    id="message"
+                    rows="5"
+                    placeholder="Nhập nội dung tin nhắn của bạn..."
+                    required
+                  ></textarea>
                 </div>
-                <div class="row">
-                  <div class="form-item col-12 padd-15">
-                    <button type="submit" class="btn">GỬI TIN NHẮN</button>
-                  </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn" id="contactSubmitBtn">
+                    <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                    <span>Gửi tin nhắn</span>
+                  </button>
+                  <div
+                    class="form-status"
+                    id="contactFormStatus"
+                    role="status"
+                    aria-live="polite"
+                  ></div>
                 </div>
               </form>
             </div>
           </div>
         </section>
+        <!-- Contact Section End -->
       </main>
-      <!--Main Content End-->
+      <!-- Main Content End -->
     </div>
-    <!--Main Container End-->
+    <!-- Main Container End -->
 
     <footer>
-      <div class="container">
-        <div class="st-copyright-wrap main-content">
-          <div class="st-copyright-text">
-            © <span class="js-copyright-year">2026</span>. Designed by TruongVanThong. All rights reserved.
+      <div class="footer-inner">
+        <div class="container">
+          <div class="st-copyright-wrap">
+            <div class="st-copyright-text">
+              © <span class="js-copyright-year">2026</span> Trương Văn Thông. All rights reserved.
+            </div>
+            <div class="footer-links">
+              <a href="#home">Trang chủ</a>
+              <a href="#projects">Dự án</a>
+              <a href="#contact">Liên hệ</a>
+            </div>
           </div>
         </div>
       </div>
     </footer>
 
-    <!--Style Switcher Start-->
-    <div class="style-switcher" aria-label="Đổi chủ đề">
-      <div class="style-switcher-toggler s-icon" role="button" tabindex="0">
-        <i class="fas fa-cog fa-spin" aria-hidden="true"></i>
-      </div>
-      <div class="day-night s-icon" role="button" tabindex="0">
-        <i class="fas" aria-hidden="true"></i>
-      </div>
-      <h4>Theme Colours</h4>
-      <div class="colors">
-        <span class="color" onclick="setActiveStyle('color')" title="Màu mặc định"></span>
-        <span class="color-1" onclick="setActiveStyle('color-1')" title="Màu 1"></span>
-        <span class="color-2" onclick="setActiveStyle('color-2')" title="Màu 2"></span>
-        <span class="color-3" onclick="setActiveStyle('color-3')" title="Màu 3"></span>
-        <span class="color-4" onclick="setActiveStyle('color-4')" title="Màu 4"></span>
-        <span class="color-5" onclick="setActiveStyle('color-5')" title="Màu 5"></span>
-      </div>
-    </div>
-    <!--Style Switcher End-->
+    <!-- Back to Top Button -->
+    <button
+      type="button"
+      class="back-to-top"
+      id="backToTopBtn"
+      aria-label="Quay lại đầu trang"
+      title="Lên đầu trang"
+    >
+      <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
 
-    <!--File js-->
-    <script src="https://web3forms.com/client/script.js" async defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-    <script src="./js/script.js"></script>
-    <script src="./js/style-switcher.js"></script>
+    <!-- Style Switcher Start -->
+    <aside class="style-switcher" aria-label="Tùy chỉnh giao diện">
+      <button
+        type="button"
+        class="style-switcher-toggler s-icon"
+        aria-label="Đổi màu chủ đề"
+        aria-expanded="false"
+        title="Đổi màu chủ đề"
+      >
+        <i class="fa-solid fa-palette" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="day-night s-icon"
+        aria-label="Chuyển đổi chế độ sáng/tối"
+        title="Chuyển chế độ sáng/tối"
+      >
+        <i class="fa-solid fa-moon" aria-hidden="true"></i>
+      </button>
+      <h4>Màu chủ đề</h4>
+      <div class="colors" role="group" aria-label="Chọn màu nhấn">
+        <button
+          type="button"
+          class="color-btn color active"
+          data-skin="color"
+          aria-label="Màu Indigo"
+          title="Indigo"
+        ></button>
+        <button
+          type="button"
+          class="color-btn color-1"
+          data-skin="color-1"
+          aria-label="Màu Đỏ Crimson"
+          title="Crimson"
+        ></button>
+        <button
+          type="button"
+          class="color-btn color-2"
+          data-skin="color-2"
+          aria-label="Màu Xanh Ngọc"
+          title="Emerald"
+        ></button>
+        <button
+          type="button"
+          class="color-btn color-3"
+          data-skin="color-3"
+          aria-label="Màu Xanh Đại Dương"
+          title="Ocean"
+        ></button>
+        <button
+          type="button"
+          class="color-btn color-4"
+          data-skin="color-4"
+          aria-label="Màu Tím Royal"
+          title="Royal Purple"
+        ></button>
+        <button
+          type="button"
+          class="color-btn color-5"
+          data-skin="color-5"
+          aria-label="Màu Cam Amber"
+          title="Amber"
+        ></button>
+      </div>
+    </aside>
+    <!-- Style Switcher End -->
+
+    <!-- Scripts -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+    <script src="./js/style-switcher.js" defer></script>
+    <script src="./js/script.js" defer></script>
   </body>
 </html>

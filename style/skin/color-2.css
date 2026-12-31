@@ -1,3 +1,11 @@
 :root {
-  --skin-color: #a944bd;
+  --skin-color: #059669;
+  --skin-color-2: #10b981;
+  --skin-rgb: 5, 150, 105;
+}
+
+body.dark {
+  --skin-color: #10b981;
+  --skin-color-2: #34d399;
+  --skin-rgb: 16, 185, 129;
 }
