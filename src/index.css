@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  .dark body {
+    background-color: #050816;
+    color: #f8fafc;
+  }
+
+  ::selection {
+    background-color: rgba(99, 102, 241, 0.35);
+    color: inherit;
+  }
+}
+
+/* ---------------- Animated Gradient Text ---------------- */
+.text-gradient-animated {
+  background: linear-gradient(
+    115deg,
+    #4f46e5 0%,
+    #8b5cf6 32%,
+    #06b6d4 65%,
+    #4f46e5 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientSlide 6.5s ease-in-out infinite;
+}
+
+.dark .text-gradient-animated {
+  background: linear-gradient(
+    115deg,
+    #818cf8 0%,
+    #c084fc 34%,
+    #22d3ee 66%,
+    #818cf8 100%
+  );
+  background-size: 240% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes gradientSlide {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* ---------------- Animated Border Beam ---------------- */
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.border-beam {
+  position: relative;
+}
+
+.border-beam::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    transparent 240deg,
+    #6366f1 290deg,
+    #a855f7 325deg,
+    #22d3ee 350deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: beamSpin 5.5s linear infinite;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes beamSpin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+/* ---------------- Ambient Aurora Orbs ---------------- */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aurora-blob-1 {
+  animation: blobFloat1 18s ease-in-out infinite alternate;
+}
+
+.aurora-blob-2 {
+  animation: blobFloat2 22s ease-in-out infinite alternate;
+}
+
+@keyframes blobFloat1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-48px, 32px, 0) scale(1.1);
+  }
+  100% {
+    transform: translate3d(26px, -28px, 0) scale(0.95);
+  }
+}
+
+@keyframes blobFloat2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(44px, -36px, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-24px, 24px, 0) scale(0.94);
+  }
+}
+
+/* ---------------- Infinite Dual Marquee ---------------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0.875rem;
+  animation: marqueeLeft 32s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  gap: 0.875rem;
+  animation: marqueeRight 36s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track,
+.marquee-wrapper:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* ---------------- Specular Button Shimmer ---------------- */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 65%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 80%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  left: 150%;
+}
+
+/* ---------------- Subtle Tech Grid Mask ---------------- */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.dark .bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+}
+
+/* ---------------- Skill Bar Shimmer ---------------- */
+.bar-glint {
+  position: relative;
+  overflow: hidden;
+}
+
+.bar-glint::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  transform: translateX(-100%);
+  animation: barGlint 2.8s ease-in-out infinite;
+}
+
+@keyframes barGlint {
+  0% {
+    transform: translateX(-100%);
+  }
+  65%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+/* ---------------- Data Packet Pulse Along Pipeline ---------------- */
+@keyframes packetTravel {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.pipeline-packet {
+  animation: packetTravel 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* ---------------- Reduced Motion ---------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .text-gradient-animated,
+  .border-beam::before,
+  .aurora-blob-1,
+  .aurora-blob-2,
+  .marquee-track,
+  .marquee-track-reverse,
+  .bar-glint::after,
+  .pipeline-packet {
+    animation: none !important;
+  }
+}
