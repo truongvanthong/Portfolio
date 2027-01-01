@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio Trương Văn Thông — Data Science, Python, FastAPI, RAG/LangChain, ETL và các dự án thực tế."
+      content="Portfolio Kỹ sư Khoa học Dữ liệu Trương Văn Thông — Python, Data Engineering (dbt-core, Airflow, Star Schema), FastAPI, React/TypeScript và hệ thống RAG/LLM."
     />
     <meta name="author" content="Trương Văn Thông" />
     <meta name="theme-color" content="#4f46e5" />
@@ -15,26 +15,32 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:url" content="https://truongvanthong.is-a.dev/Portfolio/" />
-    <meta property="og:title" content="Trương Văn Thông — Portfolio | Data Science &amp; Python" />
+    <meta
+      property="og:title"
+      content="Trương Văn Thông — Portfolio | Kỹ sư Khoa học Dữ liệu &amp; AI"
+    />
     <meta
       property="og:description"
-      content="Data Science, Python, FastAPI, RAG/LangChain, ETL — portfolio và dự án thực tế."
+      content="Kỹ sư Khoa học Dữ liệu (IUH) — Python, Data Engineering (dbt, Airflow), FastAPI, React/TypeScript và hệ thống RAG/LLM."
     />
     <meta
       property="og:image"
-      content="https://truongvanthong.is-a.dev/Portfolio/assets/img/prof_pic.jpg"
+      content="https://truongvanthong.is-a.dev/Portfolio/assets/img/thong-kute.jpg"
     />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Trương Văn Thông — Portfolio | Data Science &amp; Python" />
+    <meta
+      name="twitter:title"
+      content="Trương Văn Thông — Portfolio | Kỹ sư Khoa học Dữ liệu &amp; AI"
+    />
     <meta
       name="twitter:description"
-      content="Data Science, Python, FastAPI, RAG/LangChain, ETL — portfolio và dự án thực tế."
+      content="Kỹ sư Khoa học Dữ liệu (IUH) — Python, Data Engineering (dbt, Airflow), FastAPI, React/TypeScript và hệ thống RAG/LLM."
     />
     <meta
       name="twitter:image"
-      content="https://truongvanthong.is-a.dev/Portfolio/assets/img/prof_pic.jpg"
+      content="https://truongvanthong.is-a.dev/Portfolio/assets/img/thong-kute.jpg"
     />
 
     <!-- Favicon -->
@@ -76,9 +82,10 @@
     <link rel="stylesheet" href="./style/achievements-section.css" />
     <link rel="stylesheet" href="./style/contact-section.css" />
     <link rel="stylesheet" href="./style/skin/style-switcher.css" />
+    <link rel="stylesheet" href="./style/animations-and-modal.css" />
     <link rel="stylesheet" href="./style/responsive.css" />
 
-    <title>Trương Văn Thông — Portfolio | Data Science &amp; Python</title>
+    <title>Trương Văn Thông — Portfolio | Kỹ sư Khoa học Dữ liệu &amp; AI</title>
   </head>
   <body>
     <script>
@@ -86,9 +93,14 @@
         try {
           var savedTheme = localStorage.getItem("portfolio-theme");
           var prefersDark =
+            window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+          var prefersColorDark =
             window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-          if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+          if (savedTheme === "dark" || (!savedTheme && prefersColorDark)) {
             document.body.classList.add("dark");
+          }
+          if (prefersDark && prefersDark.matches) {
+            document.documentElement.classList.add("reduced-motion");
           }
         } catch (e) {}
       })();
@@ -109,6 +121,14 @@
           <span>Văn Thông</span>
         </a>
         <div class="mobile-actions">
+          <button
+            type="button"
+            class="icon-action-btn js-open-cv-modal"
+            aria-label="Xem CV Online"
+            title="Xem CV Online"
+          >
+            <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
+          </button>
           <button
             type="button"
             class="icon-action-btn js-theme-toggle"
@@ -208,7 +228,7 @@
               <span class="logo-mark" aria-hidden="true">VT</span>
               <span class="logo-text">
                 <span class="logo-name">Văn Thông</span>
-                <span class="logo-role">Data Science &amp; AI</span>
+                <span class="logo-role">Data Science Engineer</span>
               </span>
             </a>
           </div>
@@ -256,6 +276,12 @@
         </div>
 
         <div class="aside-footer">
+          <button type="button" class="aside-cv-btn js-open-cv-modal">
+            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            <span>Xem CV Online</span>
+            <i class="fa-solid fa-arrow-up-right-from-square aside-cv-arrow" aria-hidden="true"></i>
+          </button>
+
           <div class="aside-status">
             <span class="status-dot" aria-hidden="true"></span>
             <span>Sẵn sàng nhận việc</span>
@@ -324,48 +350,59 @@
       <main class="main-content" id="main-content">
         <!-- Home Section Start -->
         <section class="home section" id="home">
+          <div class="hero-aurora" aria-hidden="true">
+            <span class="aurora-orb aurora-orb--1"></span>
+            <span class="aurora-orb aurora-orb--2"></span>
+          </div>
+
           <div class="container">
             <div class="home-grid">
               <div class="home-info">
-                <div class="hero-badge">
+                <div class="hero-badge hero-anim" style="--d: 0.04s">
                   <span class="status-dot" aria-hidden="true"></span>
-                  <span>Data Science · Python · RAG / LLM</span>
+                  <span>Kỹ sư Khoa học Dữ liệu · Python · Data &amp; AI</span>
                 </div>
 
-                <h1 class="hero-greeting">
+                <h1 class="hero-greeting hero-anim" style="--d: 0.12s">
                   Xin chào, tôi là <br />
                   <span class="name">Trương Văn Thông</span>
                 </h1>
 
-                <p class="my-profession">
+                <p class="my-profession hero-anim" style="--d: 0.2s">
                   <span>Định hướng:</span>
                   <span class="typing-wrap">
-                    <span class="typing" aria-live="polite">Data Engineer / Kỹ sư dữ liệu</span>
+                    <span class="typing" aria-live="polite">Kỹ sư Dữ liệu (Data Engineer)</span>
                   </span>
                 </p>
 
-                <p class="home-desc">
-                  Trang web này là không gian tôi chia sẻ những thành tựu và dự án thực tế về
-                  khoa học dữ liệu, kỹ thuật pipeline ETL và hệ thống AI/RAG. Tôi luôn sẵn sàng kết
-                  nối và đồng hành cùng bạn trên những sản phẩm công nghệ mang lại giá trị thực tiễn.
+                <p class="home-desc hero-anim" style="--d: 0.28s">
+                  <strong>Kỹ sư Khoa học Dữ liệu</strong> tốt nghiệp Đại học Công nghiệp TP.HCM
+                  (IUH), chuyên sâu phát triển Python, xây dựng nền tảng dữ liệu
+                  (<code>dbt-core</code>, <code>Apache Airflow</code>, <code>Star Schema</code>),
+                  dịch vụ <code>FastAPI / React</code> và hệ thống AI/RAG ứng dụng thực tiễn.
                 </p>
 
-                <div class="hero-actions">
-                  <a href="#contact" class="btn">
+                <div class="hero-actions hero-anim" style="--d: 0.36s">
+                  <button type="button" class="btn btn-shimmer js-open-cv-modal">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    <span>Xem CV Online</span>
+                  </button>
+                  <a href="#contact" class="btn btn-outline">
                     <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
                     <span>Liên hệ với tôi</span>
                   </a>
                   <a
-                    href="./assets/CV/Truong-Van-Thong-CV-Python Development.pdf"
-                    class="btn btn-outline"
-                    download
+                    href="./assets/CV/Truong-Van-Thong-CV-Python%20Development.pdf"
+                    class="btn-icon-only"
+                    download="Truong-Van-Thong-CV-Python-Development.pdf"
+                    aria-label="Tải xuống CV (PDF)"
+                    title="Tải xuống CV (PDF)"
                   >
                     <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i>
-                    <span>Tải CV (PDF)</span>
                   </a>
                 </div>
 
-                <div class="st-social-link" aria-label="Liên kết mạng xã hội">
+                <div class="st-social-link hero-anim" style="--d: 0.44s" aria-label="Liên kết mạng xã hội">
                   <a
                     href="https://github.com/truongvanthong"
                     class="st-social-btn"
@@ -399,31 +436,37 @@
                   </a>
                 </div>
 
-                <div class="hero-highlights">
+                <div class="hero-highlights hero-anim" style="--d: 0.52s">
                   <div class="highlight-item">
-                    <span class="highlight-value">3.30 / 4.00</span>
-                    <span class="highlight-label">GPA · Data Science (IUH)</span>
+                    <span class="highlight-value">
+                      <span class="js-counter" data-target="3.30" data-decimals="2">3.30</span> / 4.00
+                    </span>
+                    <span class="highlight-label">GPA · Kỹ sư Data Science (IUH)</span>
                   </div>
                   <div class="highlight-item">
                     <span class="highlight-value">FAIR 2024</span>
-                    <span class="highlight-label">Công bố nghiên cứu RAG/LLM</span>
+                    <span class="highlight-label">Công bố nghiên cứu RAG / LLM</span>
                   </div>
                   <div class="highlight-item">
-                    <span class="highlight-value">5+ Dự án</span>
-                    <span class="highlight-label">dbt · Airflow · FastAPI · RAG</span>
+                    <span class="highlight-value">
+                      <span class="js-counter" data-target="5" data-suffix="+">5+</span> Dự án
+                    </span>
+                    <span class="highlight-label">dbt · Airflow · React · RAG</span>
                   </div>
                 </div>
               </div>
 
-              <div class="home-img">
-                <div class="portrait-frame">
-                  <img
-                    src="./assets/img/prof_pic.jpg"
-                    alt="Ảnh chân dung Trương Văn Thông"
-                    width="360"
-                    height="414"
-                    fetchpriority="high"
-                  />
+              <div class="home-img hero-anim" style="--d: 0.24s">
+                <div class="portrait-frame js-tilt" data-tilt-max="6">
+                  <div class="portrait-media">
+                    <img
+                      src="./assets/img/thong-kute.jpg"
+                      alt="Ảnh chân dung Kỹ sư Trương Văn Thông"
+                      width="360"
+                      height="414"
+                      fetchpriority="high"
+                    />
+                  </div>
                   <div class="portrait-float-badge">
                     <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
                     <span>TP. Hồ Chí Minh, Việt Nam</span>
@@ -442,14 +485,14 @@
               <span class="section-eyebrow">01 · Giới thiệu</span>
               <h2>Thông tin cá nhân</h2>
               <p class="section-subtitle">
-                Nền tảng học thuật, kỹ năng cốt lõi và kinh nghiệm thực tế trong phát triển Python,
-                xử lý dữ liệu và giảng dạy công nghệ.
+                Nền tảng đào tạo Kỹ sư Khoa học Dữ liệu, năng lực kỹ thuật cốt lõi và kinh nghiệm
+                thực tế trong phát triển Python, xử lý dữ liệu và giảng dạy công nghệ.
               </p>
             </div>
 
-            <div class="about-top-grid">
+            <div class="about-top-grid reveal-stagger">
               <!-- Personal Info Card -->
-              <div class="about-card">
+              <div class="about-card js-spotlight">
                 <h3 class="card-heading">
                   <i class="fa-solid fa-id-card" aria-hidden="true"></i>
                   <span>Hồ sơ tóm tắt</span>
@@ -460,8 +503,8 @@
                     <span class="info-value">23 tháng 7, 2002</span>
                   </div>
                   <div class="info-item">
-                    <span class="info-label">Chuyên ngành</span>
-                    <span class="info-value">Data Science</span>
+                    <span class="info-label">Học vị &amp; Ngành</span>
+                    <span class="info-value">Kỹ sư Khoa học Dữ liệu</span>
                   </div>
                   <div class="info-item">
                     <span class="info-label">Email</span>
@@ -487,7 +530,7 @@
                     <span class="info-label">Mạng xã hội</span>
                     <span class="info-value">
                       <a
-                        href="https://facebook.com/vanthong2307"
+                        href="https://www.facebook.com/vanthong2307/"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -504,13 +547,17 @@
                   </div>
                 </div>
                 <div class="about-actions">
+                  <button type="button" class="btn btn-shimmer js-open-cv-modal">
+                    <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                    <span>Xem CV Online</span>
+                  </button>
                   <a
-                    href="./assets/CV/Truong-Van-Thong-CV-Python Development.pdf"
-                    class="btn"
-                    download
+                    href="./assets/CV/Truong-Van-Thong-CV-Python%20Development.pdf"
+                    class="btn btn-outline"
+                    download="Truong-Van-Thong-CV-Python-Development.pdf"
                   >
                     <i class="fa-solid fa-download" aria-hidden="true"></i>
-                    <span>Tải CV</span>
+                    <span>Tải PDF</span>
                   </a>
                   <a href="#contact" class="btn btn-outline">
                     <i class="fa-solid fa-comments" aria-hidden="true"></i>
@@ -520,7 +567,7 @@
               </div>
 
               <!-- Core Proficiency Card -->
-              <div class="about-card">
+              <div class="about-card js-spotlight">
                 <h3 class="card-heading">
                   <i class="fa-solid fa-chart-simple" aria-hidden="true"></i>
                   <span>Năng lực cốt lõi</span>
@@ -528,13 +575,13 @@
                 <div class="skill-bars">
                   <div class="skill-item">
                     <div class="skill-item-head">
-                      <h5>Python</h5>
-                      <span class="skill-percent">90%</span>
+                      <h5>Python &amp; Backend (FastAPI · Django)</h5>
+                      <span class="skill-percent js-counter" data-target="90" data-suffix="%">90%</span>
                     </div>
                     <div
                       class="progress"
                       role="progressbar"
-                      aria-label="Mức độ thành thạo Python"
+                      aria-label="Mức độ thành thạo Python và Backend"
                       aria-valuenow="90"
                       aria-valuemin="0"
                       aria-valuemax="100"
@@ -545,52 +592,52 @@
 
                   <div class="skill-item">
                     <div class="skill-item-head">
-                      <h5>FastAPI</h5>
-                      <span class="skill-percent">80%</span>
+                      <h5>Data Engineering (dbt · Airflow · SQL)</h5>
+                      <span class="skill-percent js-counter" data-target="85" data-suffix="%">85%</span>
                     </div>
                     <div
                       class="progress"
                       role="progressbar"
-                      aria-label="Mức độ thành thạo FastAPI"
-                      aria-valuenow="80"
+                      aria-label="Mức độ thành thạo Data Engineering và SQL"
+                      aria-valuenow="85"
                       aria-valuemin="0"
                       aria-valuemax="100"
                     >
-                      <div class="progress-in" data-width="80%"></div>
+                      <div class="progress-in" data-width="85%"></div>
                     </div>
                   </div>
 
                   <div class="skill-item">
                     <div class="skill-item-head">
-                      <h5>LangChain &amp; RAG</h5>
-                      <span class="skill-percent">75%</span>
+                      <h5>AI / RAG &amp; LLM (LangChain · Qdrant · Gemini)</h5>
+                      <span class="skill-percent js-counter" data-target="82" data-suffix="%">82%</span>
                     </div>
                     <div
                       class="progress"
                       role="progressbar"
-                      aria-label="Mức độ thành thạo LangChain"
-                      aria-valuenow="75"
+                      aria-label="Mức độ thành thạo AI, RAG và LLM"
+                      aria-valuenow="82"
                       aria-valuemin="0"
                       aria-valuemax="100"
                     >
-                      <div class="progress-in" data-width="75%"></div>
+                      <div class="progress-in" data-width="82%"></div>
                     </div>
                   </div>
 
                   <div class="skill-item">
                     <div class="skill-item-head">
-                      <h5>SQL &amp; Database</h5>
-                      <span class="skill-percent">70%</span>
+                      <h5>Web, Docker &amp; CI/CD (React · TypeScript)</h5>
+                      <span class="skill-percent js-counter" data-target="78" data-suffix="%">78%</span>
                     </div>
                     <div
                       class="progress"
                       role="progressbar"
-                      aria-label="Mức độ thành thạo SQL"
-                      aria-valuenow="70"
+                      aria-label="Mức độ thành thạo Web, Docker và CI/CD"
+                      aria-valuenow="78"
                       aria-valuemin="0"
                       aria-valuemax="100"
                     >
-                      <div class="progress-in" data-width="70%"></div>
+                      <div class="progress-in" data-width="78%"></div>
                     </div>
                   </div>
                 </div>
@@ -598,9 +645,9 @@
             </div>
 
             <!-- Education & Experience Timelines -->
-            <div class="timeline-grid">
+            <div class="timeline-grid reveal-stagger">
               <div class="timeline-column">
-                <div class="about-card">
+                <div class="about-card js-spotlight">
                   <h3 class="card-heading">
                     <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
                     <span>Học vấn</span>
@@ -612,15 +659,16 @@
                         <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                         2020 - 2025
                       </span>
-                      <h4 class="timeline-title">Cử nhân Khoa học Dữ liệu (Data Science)</h4>
-                      <p class="timeline-org">Đại học Công nghiệp TP.HCM (IUH)</p>
+                      <h4 class="timeline-title">Kỹ sư Khoa học Dữ liệu (B.Eng. in Data Science)</h4>
+                      <p class="timeline-org">Đại học Công nghiệp TP.HCM (IUH) · Hệ Kỹ sư (5 năm)</p>
                       <p class="timeline-text">
-                        Tập trung vào xử lý dữ liệu lớn, học máy, xây dựng đường ống ETL và ứng
-                        dụng mô hình ngôn ngữ lớn (LLM / RAG) trong các bài toán thực tiễn.
+                        Chương trình đào tạo Kỹ sư chuyên sâu về xử lý dữ liệu lớn, kiến trúc kho dữ
+                        liệu (Star Schema), học máy, đường ống ETL và ứng dụng mô hình ngôn ngữ lớn
+                        (LLM / RAG) trong bài toán thực tiễn.
                       </p>
                       <div class="gpa-badge">
                         <i class="fa-solid fa-star" aria-hidden="true"></i>
-                        <span>GPA: 3.30 / 4.00</span>
+                        <span>Hệ Kỹ sư · GPA: 3.30 / 4.00</span>
                       </div>
                     </div>
                   </div>
@@ -628,7 +676,7 @@
               </div>
 
               <div class="timeline-column">
-                <div class="about-card">
+                <div class="about-card js-spotlight">
                   <h3 class="card-heading">
                     <i class="fa-solid fa-briefcase" aria-hidden="true"></i>
                     <span>Kinh nghiệm làm việc</span>
@@ -640,19 +688,20 @@
                         <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                         07/2024 - 12/2024
                       </span>
-                      <h4 class="timeline-title">Python Development</h4>
+                      <h4 class="timeline-title">Python Developer</h4>
                       <p class="timeline-org">VI NA YOUNG SPACE JSC</p>
                       <ul class="timeline-list">
                         <li>
-                          Phát triển pipeline xử lý dữ liệu và công cụ quản lý dữ liệu bằng Python.
+                          Phát triển pipeline xử lý dữ liệu và công cụ quản lý dữ liệu nội bộ bằng
+                          Python để tự động hóa quy trình vận hành.
                         </li>
                         <li>
-                          Tối ưu truy vấn cơ sở dữ liệu, cải thiện hiệu năng và độ tin cậy của hệ
-                          thống.
+                          Tối ưu truy vấn cơ sở dữ liệu, nâng cao tốc độ thực thi, tính nhất quán và
+                          độ tin cậy hệ thống.
                         </li>
                         <li>
-                          Viết tài liệu kỹ thuật và hỗ trợ các dự án tự động hóa, bao gồm hệ thống
-                          ChatAI.
+                          Biên soạn tài liệu kỹ thuật rõ ràng và hỗ trợ các sáng kiến tự động hóa,
+                          bao gồm hệ thống ChatAI doanh nghiệp.
                         </li>
                       </ul>
                     </div>
@@ -663,11 +712,13 @@
                         <i class="fa-regular fa-calendar" aria-hidden="true"></i>
                         08/2024 - 05/2025
                       </span>
-                      <h4 class="timeline-title">Teacher Robotic &amp; Scratch</h4>
+                      <h4 class="timeline-title">Robotics &amp; Scratch Instructor</h4>
                       <p class="timeline-org">MindX Technology School</p>
                       <ul class="timeline-list">
-                        <li>Giảng dạy robotics sử dụng nền tảng VEXcode GO.</li>
-                        <li>Giảng dạy tư duy lập trình và phát triển game bằng Scratch.</li>
+                        <li>
+                          Giảng dạy lập trình Robotics (VEXcode GO) và thiết kế game (Scratch), rèn
+                          luyện tư duy thuật toán và giải quyết vấn đề cho học viên.
+                        </li>
                       </ul>
                     </div>
                   </div>
@@ -683,87 +734,104 @@
           <div class="container">
             <div class="section-header section-title">
               <span class="section-eyebrow">02 · Chuyên môn</span>
-              <h2>Kỹ năng</h2>
+              <h2>Kỹ năng kỹ thuật</h2>
               <p class="section-subtitle">
-                Hệ sinh thái công nghệ tôi sử dụng để thiết kế pipeline dữ liệu, xây dựng API và
-                triển khai các ứng dụng AI thực tế.
+                Hệ sinh thái công nghệ tôi sử dụng để thiết kế pipeline dữ liệu, xây dựng REST API,
+                giao diện SaaS và triển khai các ứng dụng AI/RAG thực tế.
               </p>
             </div>
 
-            <div class="skills-grid">
-              <article class="skills-card">
+            <div class="skills-grid reveal-stagger">
+              <article class="skills-card js-spotlight">
                 <div class="icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
-                <h4>Lập trình</h4>
-                <p>Phát triển ứng dụng backend, xử lý dữ liệu và tích hợp mô hình AI với Python.</p>
+                <h4>Lập trình &amp; Backend</h4>
+                <p>Phát triển dịch vụ backend hiệu năng cao, REST API chuẩn OpenAPI và tích hợp AI.</p>
                 <div class="skill-tags">
-                  <span class="skill-tag">Python</span>
+                  <span class="skill-tag">Python 3.12</span>
                   <span class="skill-tag">SQL</span>
+                  <span class="skill-tag">TypeScript</span>
                   <span class="skill-tag">FastAPI</span>
-                  <span class="skill-tag">LangChain</span>
-                  <span class="skill-tag">HF Transformers</span>
+                  <span class="skill-tag">Django</span>
                 </div>
               </article>
 
-              <article class="skills-card">
+              <article class="skills-card js-spotlight">
                 <div class="icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
-                <h4>SQL &amp; Cơ sở dữ liệu</h4>
-                <p>Thiết kế lược đồ, tối ưu truy vấn trên CSDL quan hệ, NoSQL và Vector DB.</p>
+                <h4>Cơ sở dữ liệu &amp; Vector DB</h4>
+                <p>Thiết kế lược đồ, đánh index, tối ưu truy vấn trên RDBMS, NoSQL và Vector Store.</p>
                 <div class="skill-tags">
+                  <span class="skill-tag">PostgreSQL 16</span>
+                  <span class="skill-tag">Neon Cloud</span>
                   <span class="skill-tag">MySQL</span>
-                  <span class="skill-tag">PostgreSQL</span>
                   <span class="skill-tag">MongoDB</span>
                   <span class="skill-tag">QdrantDB</span>
                 </div>
               </article>
 
-              <article class="skills-card">
+              <article class="skills-card js-spotlight">
                 <div class="icon">
                   <i class="fa-solid fa-diagram-project" aria-hidden="true"></i>
                 </div>
                 <h4>Data Engineering &amp; ETL</h4>
-                <p>Thiết kế kho dữ liệu Star Schema, pipeline ETL idempotent, data quality testing và CI/CD tự động.</p>
+                <p>
+                  Xây dựng kho dữ liệu Star Schema, pipeline ETL idempotent, lọc PII và kiểm thử
+                  chất lượng dữ liệu tự động.
+                </p>
                 <div class="skill-tags">
                   <span class="skill-tag">dbt-core</span>
                   <span class="skill-tag">Apache Airflow</span>
                   <span class="skill-tag">Star Schema</span>
-                  <span class="skill-tag">Docker</span>
-                  <span class="skill-tag">GitHub Actions</span>
+                  <span class="skill-tag">Data Quality</span>
+                  <span class="skill-tag">PII Scrubbing</span>
                 </div>
               </article>
 
-              <article class="skills-card">
+              <article class="skills-card js-spotlight">
                 <div class="icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
                 <h4>Hệ thống ChatAI &amp; RAG</h4>
-                <p>Xây dựng kiến trúc ChatAI kết hợp truy xuất tri thức (RAG) và LLM hiện đại.</p>
+                <p>
+                  Thiết kế kiến trúc RAG có trích dẫn nguồn, nhúng vector bền vững và đọc tài liệu
+                  PDF/DOCX/OCR.
+                </p>
                 <div class="skill-tags">
                   <span class="skill-tag">RAG</span>
-                  <span class="skill-tag">OpenAI</span>
-                  <span class="skill-tag">Google Gemini</span>
                   <span class="skill-tag">LangChain</span>
+                  <span class="skill-tag">Google Gemini</span>
+                  <span class="skill-tag">HF Transformers</span>
+                  <span class="skill-tag">Tesseract OCR</span>
                 </div>
               </article>
 
-              <article class="skills-card">
-                <div class="icon"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></div>
-                <h4>Tin học văn phòng</h4>
-                <p>Báo cáo số liệu, trình bày trực quan và làm việc hiệu quả trên các bộ công cụ cộng tác.</p>
+              <article class="skills-card js-spotlight">
+                <div class="icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div>
+                <h4>Frontend, DevOps &amp; Testing</h4>
+                <p>
+                  Xây dựng giao diện dashboard chuẩn SaaS, đóng gói container, CI/CD và kiểm thử tự
+                  động end-to-end.
+                </p>
                 <div class="skill-tags">
-                  <span class="skill-tag">Word</span>
-                  <span class="skill-tag">Excel</span>
-                  <span class="skill-tag">PowerPoint</span>
-                  <span class="skill-tag">Documentation</span>
+                  <span class="skill-tag">React 18</span>
+                  <span class="skill-tag">Tailwind CSS</span>
+                  <span class="skill-tag">Docker Compose</span>
+                  <span class="skill-tag">GitHub Actions</span>
+                  <span class="skill-tag">pytest &amp; ruff</span>
+                  <span class="skill-tag">Vercel / Render</span>
                 </div>
               </article>
 
-              <article class="skills-card">
+              <article class="skills-card js-spotlight">
                 <div class="icon"><i class="fa-solid fa-user-check" aria-hidden="true"></i></div>
-                <h4>Kỹ năng mềm</h4>
-                <p>Linh hoạt trong làm việc nhóm lẫn độc lập, truyền đạt rõ ràng và thích nghi tốt.</p>
+                <h4>Kỹ năng mềm &amp; Cộng tác</h4>
+                <p>
+                  Kinh nghiệm dẫn dắt nhóm kỹ thuật, giảng dạy, viết tài liệu kiến trúc và thích
+                  nghi nhanh.
+                </p>
                 <div class="skill-tags">
-                  <span class="skill-tag">Teamwork</span>
-                  <span class="skill-tag">Giao tiếp</span>
-                  <span class="skill-tag">Giải quyết vấn đề</span>
-                  <span class="skill-tag">Chịu áp lực</span>
+                  <span class="skill-tag">Team Leadership</span>
+                  <span class="skill-tag">Technical Docs</span>
+                  <span class="skill-tag">Mentoring</span>
+                  <span class="skill-tag">Problem-Solving</span>
+                  <span class="skill-tag">Git / Trello</span>
                 </div>
               </article>
             </div>
@@ -778,14 +846,14 @@
               <span class="section-eyebrow">03 · Sản phẩm</span>
               <h2>Dự án tiêu biểu</h2>
               <p class="section-subtitle">
-                Một số dự án mã nguồn mở tiêu biểu về data pipeline, chatbot RAG, ứng dụng web và
-                phân tích dữ liệu bằng LLM.
+                Các dự án mã nguồn mở tiêu biểu về nền tảng dữ liệu end-to-end, chatbot RAG, ứng
+                dụng web fullstack và phân tích dữ liệu với LLM.
               </p>
             </div>
 
-            <div class="projects-grid">
+            <div class="projects-grid reveal-stagger">
               <!-- Featured Project: VN IT Job Market Data Platform -->
-              <article class="project-card project-card--featured">
+              <article class="project-card project-card--featured js-spotlight js-tilt" data-tilt-max="2.2">
                 <div class="project-card-top">
                   <div class="project-icon">
                     <i class="fa-solid fa-database" aria-hidden="true"></i>
@@ -794,7 +862,7 @@
                     <span class="project-category project-category--featured">
                       <i class="fa-solid fa-star" aria-hidden="true"></i> Dự án nổi bật
                     </span>
-                    <span class="project-category">Data Platform &amp; RAG</span>
+                    <span class="project-category">Data Platform · Fullstack · RAG</span>
                   </div>
                 </div>
                 <h3 class="project-title">
@@ -808,16 +876,33 @@
                 </h3>
                 <p class="project-desc">
                   Nền tảng dữ liệu tự động thu thập tin tuyển dụng IT tại Việt Nam hằng ngày từ
-                  Official Public APIs (SmartRecruiters, Jobicy), chuẩn hóa &amp; chống trùng theo
-                  mô hình <strong>Star Schema</strong> (<code>raw → staging → marts</code>) bằng
-                  PostgreSQL 16 + dbt-core, điều phối qua Apache Airflow / GitHub Actions, phục vụ
-                  qua FastAPI + Streamlit Dashboard và tích hợp <strong>RAG CV Advisor</strong>
-                  (Qdrant + Google Gemini) gợi ý kỹ năng còn thiếu có trích dẫn tin tuyển dụng thực tế.
+                  <strong>3 Official Public APIs</strong> hợp lệ (<code>SmartRecruiters</code>,
+                  <code>Jobicy</code> và <code>Greenhouse</code> — Axon, WorldQuant, Agoda, Binance,
+                  NAVER), chuẩn hóa địa điểm/lương, ẩn PII và chống trùng chéo nguồn theo mô hình
+                  <strong>Star Schema</strong> (<code>raw → staging → marts</code>) với PostgreSQL 16
+                  + dbt-core, điều phối qua Apache Airflow / GitHub Actions. Phục vụ qua
+                  <strong>FastAPI + React 18 / TypeScript / Tailwind CSS</strong> (chế độ Dark
+                  Analytics ↔ Clean Light SaaS trên Vercel) cùng <strong>AI CV Advisor (RAG)</strong>
+                  hỗ trợ tải lên file CV (<code>PDF/DOCX/TXT/MD</code>) phát hiện kỹ năng còn thiếu
+                  có trích dẫn tin tuyển dụng thật.
                 </p>
                 <div class="project-metrics">
-                  <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 75/75 dbt tests &amp; 47/47 pytest</span>
-                  <span><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Star Schema Warehouse</span>
-                  <span><i class="fa-solid fa-cloud" aria-hidden="true"></i> Live Deploy ($0/tháng)</span>
+                  <span>
+                    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                    75/75 dbt tests &amp; 60/60 pytest
+                  </span>
+                  <span>
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    3 Official APIs + Star Schema
+                  </span>
+                  <span>
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    React/TS SaaS + RAG Upload CV
+                  </span>
+                  <span>
+                    <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+                    Live Deploy ($0/tháng · MIT)
+                  </span>
                 </div>
                 <div class="project-tech">
                   <span>Python 3.12</span>
@@ -825,21 +910,25 @@
                   <span>dbt-core</span>
                   <span>Apache Airflow</span>
                   <span>FastAPI</span>
-                  <span>Streamlit</span>
+                  <span>React 18</span>
+                  <span>TypeScript</span>
+                  <span>Tailwind CSS</span>
                   <span>Qdrant</span>
                   <span>Gemini API</span>
                   <span>Docker</span>
                   <span>GitHub Actions</span>
+                  <span>Vercel</span>
                 </div>
                 <div class="project-footer project-footer--multi">
                   <a
-                    href="https://vn-it-jobs.streamlit.app/"
-                    class="project-link project-link--primary"
+                    href="https://vn-it-jobs.vercel.app/"
+                    class="project-link project-link--primary btn-shimmer"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
+                    <span class="live-dot" aria-hidden="true"></span>
+                    <span>Live Web App (Vercel)</span>
                     <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
-                    <span>Live Dashboard</span>
                   </a>
                   <a
                     href="https://vn-it-jobs-api.onrender.com/docs"
@@ -864,7 +953,7 @@
               </article>
 
               <!-- Project 1: Airflow -->
-              <article class="project-card">
+              <article class="project-card js-spotlight js-tilt" data-tilt-max="3.2">
                 <div class="project-card-top">
                   <div class="project-icon">
                     <i class="fa-solid fa-gears" aria-hidden="true"></i>
@@ -906,7 +995,7 @@
               </article>
 
               <!-- Project 2: ChatBot IUH KHDL -->
-              <article class="project-card">
+              <article class="project-card js-spotlight js-tilt" data-tilt-max="3.2">
                 <div class="project-card-top">
                   <div class="project-icon">
                     <i class="fa-solid fa-comments" aria-hidden="true"></i>
@@ -924,7 +1013,8 @@
                 </h3>
                 <p class="project-desc">
                   Chatbot tư vấn và cung cấp thông tin chi tiết về chương trình Khoa học Dữ liệu tại
-                  IUH, ứng dụng kiến trúc RAG kết hợp mô hình ngôn ngữ lớn.
+                  IUH (học phí, học bổng, lộ trình môn học), ứng dụng kiến trúc RAG kết hợp LLM làm
+                  nền tảng cho bài báo FAIR 2024.
                 </p>
                 <div class="project-tech">
                   <span>Python</span>
@@ -949,7 +1039,7 @@
               </article>
 
               <!-- Project 3: Django Smart Shopping -->
-              <article class="project-card">
+              <article class="project-card js-spotlight js-tilt" data-tilt-max="3.2">
                 <div class="project-card-top">
                   <div class="project-icon">
                     <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
@@ -966,8 +1056,8 @@
                   </a>
                 </h3>
                 <p class="project-desc">
-                  Ứng dụng web hỗ trợ tối ưu chi tiêu mua sắm với tính năng so sánh giá, danh sách
-                  gợi ý thông minh, nhận diện hóa đơn OCR (Tesseract) và engine khuyến nghị.
+                  Ứng dụng web hỗ trợ tối ưu chi tiêu mua sắm (tiết kiệm tới 15%/tháng) với tính
+                  năng so sánh giá, nhận diện hóa đơn OCR (Tesseract) và engine gợi ý khuyến mãi.
                 </p>
                 <div class="project-tech">
                   <span>Django</span>
@@ -990,7 +1080,7 @@
               </article>
 
               <!-- Project 4: Data Analyst LLMs -->
-              <article class="project-card">
+              <article class="project-card js-spotlight js-tilt" data-tilt-max="3.2">
                 <div class="project-card-top">
                   <div class="project-icon">
                     <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
@@ -1034,51 +1124,83 @@
         </section>
         <!-- Projects Section End -->
 
-        <!-- Achievements Section Start -->
+        <!-- Achievements & Activities Section Start -->
         <section class="achievements section reveal" id="achievements">
           <div class="container">
             <div class="section-header section-title">
-              <span class="section-eyebrow">04 · Công bố &amp; Khen thưởng</span>
-              <h2>Thành tựu</h2>
+              <span class="section-eyebrow">04 · Công bố &amp; Hoạt động</span>
+              <h2>Thành tựu &amp; Hoạt động</h2>
               <p class="section-subtitle">
-                Hoạt động nghiên cứu khoa học và công bố học thuật trong lĩnh vực AI &amp; LLM.
+                Công bố nghiên cứu khoa học cấp quốc gia và hoạt động chia sẻ tri thức cộng đồng AI.
               </p>
             </div>
 
-            <article class="achievement-card">
-              <div class="achievement-badge-icon" aria-hidden="true">
-                <i class="fa-solid fa-book-open"></i>
-              </div>
-              <div>
-                <div class="achievement-meta">
-                  <span class="achievement-pill">
-                    <i class="fa-solid fa-award" aria-hidden="true"></i>
-                    FAIR 2024 · Accepted Paper
-                  </span>
-                  <span class="achievement-pill achievement-pill--neutral">
-                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-                    Hà Nội
-                  </span>
-                  <span class="achievement-pill achievement-pill--neutral">
-                    <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                    08/2024
-                  </span>
+            <div class="achievements-grid reveal-stagger">
+              <article class="achievement-card js-spotlight">
+                <div class="achievement-badge-icon" aria-hidden="true">
+                  <i class="fa-solid fa-book-open"></i>
                 </div>
-                <h3 class="achievement-title">
-                  “Student Learning Support System Using Retrieval-Augmented Generation Combined
-                  with Large Language Model”
-                </h3>
-                <p class="achievement-desc">
-                  Bài báo nghiên cứu khoa học được chấp nhận trình bày tại Hội nghị Khoa học Quốc
-                  gia lần thứ XVII — Nghiên cứu cơ bản và ứng dụng Công nghệ thông tin (FAIR 2024),
-                  tập trung vào hệ thống hỗ trợ học tập cho sinh viên bằng kiến trúc RAG kết hợp mô
-                  hình ngôn ngữ lớn.
-                </p>
-              </div>
-            </article>
+                <div>
+                  <div class="achievement-meta">
+                    <span class="achievement-pill">
+                      <i class="fa-solid fa-award" aria-hidden="true"></i>
+                      FAIR 2024 · Accepted Paper
+                    </span>
+                    <span class="achievement-pill achievement-pill--neutral">
+                      <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                      Hà Nội
+                    </span>
+                    <span class="achievement-pill achievement-pill--neutral">
+                      <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                      08/2024
+                    </span>
+                  </div>
+                  <h3 class="achievement-title">
+                    “Student Learning Support System Using Retrieval-Augmented Generation Combined
+                    with Large Language Model”
+                  </h3>
+                  <p class="achievement-desc">
+                    Bài báo nghiên cứu khoa học được chấp nhận trình bày tại Hội nghị Khoa học Quốc
+                    gia lần thứ XVII — Nghiên cứu cơ bản và ứng dụng Công nghệ thông tin (FAIR 2024),
+                    tập trung vào hệ thống hỗ trợ học tập cho sinh viên bằng kiến trúc RAG kết hợp mô
+                    hình ngôn ngữ lớn.
+                  </p>
+                </div>
+              </article>
+
+              <article class="achievement-card js-spotlight">
+                <div class="achievement-badge-icon" aria-hidden="true">
+                  <i class="fa-solid fa-users-gear"></i>
+                </div>
+                <div>
+                  <div class="achievement-meta">
+                    <span class="achievement-pill">
+                      <i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i>
+                      Mentor · AI Club IUH
+                    </span>
+                    <span class="achievement-pill achievement-pill--neutral">
+                      <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+                      IUH
+                    </span>
+                    <span class="achievement-pill achievement-pill--neutral">
+                      <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                      2023 – 2025
+                    </span>
+                  </div>
+                  <h3 class="achievement-title">
+                    Cố vấn chuyên môn &amp; Tổ chức Workshop Khoa học Dữ liệu
+                  </h3>
+                  <p class="achievement-desc">
+                    Tổ chức các buổi chia sẻ kiến thức về Data Science và điều phối chương trình đào
+                    tạo nội bộ về lập trình Python, Học máy (Machine Learning) và Thống kê tính toán
+                    cho thành viên CLB AI tại Đại học Công nghiệp TP.HCM.
+                  </p>
+                </div>
+              </article>
+            </div>
           </div>
         </section>
-        <!-- Achievements Section End -->
+        <!-- Achievements & Activities Section End -->
 
         <!-- Contact Section Start -->
         <section class="contact section reveal" id="contact">
@@ -1092,24 +1214,52 @@
               </p>
             </div>
 
-            <div class="contact-cards">
-              <div class="contact-info-card">
-                <div class="icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
+            <div class="contact-cards reveal-stagger">
+              <div class="contact-info-card js-spotlight">
+                <div class="contact-card-head">
+                  <div class="icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
+                  <button
+                    type="button"
+                    class="contact-copy-btn js-copy-btn"
+                    data-copy="+84354257974"
+                    data-copy-label="số điện thoại"
+                    aria-label="Sao chép số điện thoại"
+                    title="Sao chép số điện thoại"
+                  >
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  </button>
+                </div>
                 <h4>Số điện thoại</h4>
                 <p><a href="tel:+84354257974">+84 354 257 974</a></p>
               </div>
-              <div class="contact-info-card">
-                <div class="icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+              <div class="contact-info-card js-spotlight">
+                <div class="contact-card-head">
+                  <div class="icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+                </div>
                 <h4>Khu vực</h4>
                 <p>Gò Vấp, TP. Hồ Chí Minh</p>
               </div>
-              <div class="contact-info-card">
-                <div class="icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+              <div class="contact-info-card js-spotlight">
+                <div class="contact-card-head">
+                  <div class="icon"><i class="fa-solid fa-envelope" aria-hidden="true"></i></div>
+                  <button
+                    type="button"
+                    class="contact-copy-btn js-copy-btn"
+                    data-copy="truongvantthong@gmail.com"
+                    data-copy-label="email"
+                    aria-label="Sao chép email"
+                    title="Sao chép email"
+                  >
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                  </button>
+                </div>
                 <h4>Email</h4>
                 <p><a href="mailto:truongvantthong@gmail.com">truongvantthong@gmail.com</a></p>
               </div>
-              <div class="contact-info-card">
-                <div class="icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+              <div class="contact-info-card js-spotlight">
+                <div class="contact-card-head">
+                  <div class="icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+                </div>
                 <h4>Website</h4>
                 <p>
                   <a
@@ -1123,7 +1273,7 @@
               </div>
             </div>
 
-            <div class="contact-form-card">
+            <div class="contact-form-card js-spotlight">
               <div class="contact-form-header">
                 <h3>Gửi tin nhắn cho tôi</h3>
                 <p>Tôi thường phản hồi trong vòng 24 giờ.</p>
@@ -1196,7 +1346,7 @@
                 </div>
 
                 <div class="form-actions">
-                  <button type="submit" class="btn" id="contactSubmitBtn">
+                  <button type="submit" class="btn btn-shimmer" id="contactSubmitBtn">
                     <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
                     <span>Gửi tin nhắn</span>
                   </button>
@@ -1222,17 +1372,100 @@
         <div class="container">
           <div class="st-copyright-wrap">
             <div class="st-copyright-text">
-              © <span class="js-copyright-year">2026</span> Trương Văn Thông. All rights reserved.
+              © <span class="js-copyright-year">2027</span> Trương Văn Thông · Kỹ sư Khoa học Dữ liệu. All rights reserved.
             </div>
             <div class="footer-links">
               <a href="#home">Trang chủ</a>
               <a href="#projects">Dự án</a>
+              <button type="button" class="footer-link-btn js-open-cv-modal">Xem CV</button>
               <a href="#contact">Liên hệ</a>
             </div>
           </div>
         </div>
       </div>
     </footer>
+
+    <!-- Online CV Preview Modal -->
+    <div
+      class="cv-modal"
+      id="cvPreviewModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cvModalTitle"
+      aria-hidden="true"
+    >
+      <div class="cv-modal-backdrop" data-close-cv-modal></div>
+      <div class="cv-modal-dialog">
+        <div class="cv-modal-header">
+          <div class="cv-modal-title-wrap">
+            <span class="cv-modal-icon" aria-hidden="true">
+              <i class="fa-solid fa-file-pdf"></i>
+            </span>
+            <div>
+              <h3 id="cvModalTitle">CV — Trương Văn Thông</h3>
+              <p class="cv-modal-sub">Kỹ sư Khoa học Dữ liệu (B.Eng.) · 1 trang A4</p>
+            </div>
+          </div>
+          <div class="cv-modal-actions">
+            <a
+              href="./assets/CV/Truong-Van-Thong-CV-Python%20Development.pdf"
+              class="cv-action-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Mở PDF trong tab mới"
+            >
+              <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              <span>Mở tab mới</span>
+            </a>
+            <a
+              href="./assets/CV/Truong-Van-Thong-CV-Python%20Development.pdf"
+              class="cv-action-btn cv-action-btn--primary"
+              download="Truong-Van-Thong-CV-Python-Development.pdf"
+              title="Tải xuống CV PDF"
+            >
+              <i class="fa-solid fa-download" aria-hidden="true"></i>
+              <span>Tải PDF</span>
+            </a>
+            <button
+              type="button"
+              class="cv-close-btn"
+              data-close-cv-modal
+              aria-label="Đóng xem trước CV"
+              title="Đóng (ESC)"
+            >
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="cv-modal-body">
+          <div class="cv-modal-loader" id="cvModalLoader" aria-hidden="true">
+            <span class="cv-spinner"></span>
+            <span>Đang tải bản xem trước CV...</span>
+          </div>
+          <iframe
+            id="cvModalFrame"
+            class="cv-modal-frame"
+            data-src="./assets/CV/Truong-Van-Thong-CV-Python%20Development.pdf#view=FitH&navpanes=0"
+            title="Xem trước CV Trương Văn Thông — Kỹ sư Khoa học Dữ liệu"
+          ></iframe>
+        </div>
+
+        <div class="cv-modal-footer">
+          <span>
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            Bạn có thể xem trực tiếp hoặc click các link dự án ngay trên CV. Trên thiết bị di động,
+            chọn <strong>Mở tab mới</strong> nếu trình duyệt không hỗ trợ khung PDF.
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Copy Toast -->
+    <div class="copy-toast" id="copyToast" role="status" aria-live="polite" aria-hidden="true">
+      <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+      <span id="copyToastText">Đã sao chép!</span>
+    </div>
 
     <!-- Back to Top Button -->
     <button

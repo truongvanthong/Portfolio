@@ -184,7 +184,7 @@
   }
 
   .home-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
 
@@ -198,15 +198,10 @@
     border-radius: 24px;
   }
 
-  .portrait-frame img {
-    aspect-ratio: 1 / 1;
-    border-radius: 16px;
-  }
-
   .about-top-grid,
   .timeline-grid,
   .projects-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .achievement-card {

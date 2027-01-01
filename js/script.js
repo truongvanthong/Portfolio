@@ -1,35 +1,105 @@
 /* ==========================================================================
    Portfolio Main Script
    - Typing animation (with graceful fallback)
-   - Mobile navigation menu (accessible)
-   - Scroll spy active nav highlighting
-   - Scroll progress bar & Back-to-top button
-   - Scroll reveal & animated proficiency bars
-   - AJAX Web3Forms submission with inline status feedback
+   - Interactive Online CV Preview Modal (lazy-loaded PDF iframe)
+   - Cursor spotlight glow & smooth 3D card micro-tilt
+   - Staggered scroll reveal, animated metric counters & skill bars
+   - One-click contact copy with toast feedback
+   - Accessible mobile navigation, scroll spy, scroll progress & Web3Forms
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-  /* ---------------- Typing Animation ---------------- */
-  const typingEl = document.querySelector(".typing");
   const prefersReducedMotion =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isCoarsePointer =
+    window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+
+  /* ---------------- Typing Animation ---------------- */
+  const typingEl = document.querySelector(".typing");
 
   if (typingEl && typeof window.Typed === "function" && !prefersReducedMotion) {
     typingEl.textContent = "";
     new window.Typed(".typing", {
       strings: [
-        "Data Engineer / Kỹ sư dữ liệu",
-        "Data Scientist / Nhà khoa học dữ liệu",
-        "Python &amp; RAG / LLM Developer",
+        "Kỹ sư Dữ liệu (Data Engineer)",
+        "Kỹ sư Khoa học Dữ liệu (Data Scientist)",
+        "Python &amp; AI / RAG Engineer",
       ],
-      typeSpeed: 65,
-      backSpeed: 38,
-      backDelay: 1600,
-      startDelay: 300,
+      typeSpeed: 62,
+      backSpeed: 36,
+      backDelay: 1700,
+      startDelay: 320,
       loop: true,
       smartBackspace: true,
     });
   }
+
+  /* ---------------- Online CV Preview Modal ---------------- */
+  const cvModal = document.getElementById("cvPreviewModal");
+  const cvModalFrame = document.getElementById("cvModalFrame");
+  const cvModalLoader = document.getElementById("cvModalLoader");
+  const openCvTriggers = document.querySelectorAll(".js-open-cv-modal");
+  const closeCvTriggers = document.querySelectorAll("[data-close-cv-modal]");
+  let lastFocusedBeforeModal = null;
+  let cvFrameLoaded = false;
+
+  function openCvModal(triggerEl) {
+    if (!cvModal) return;
+    lastFocusedBeforeModal = triggerEl || document.activeElement;
+
+    if (cvModalFrame && !cvFrameLoaded && cvModalFrame.dataset.src) {
+      if (cvModalLoader) cvModalLoader.classList.remove("hidden");
+      cvModalFrame.src = cvModalFrame.dataset.src;
+      cvFrameLoaded = true;
+      // Fallback hide loader in case PDF plugin doesn't fire load reliably
+      window.setTimeout(() => {
+        if (cvModalLoader) cvModalLoader.classList.add("hidden");
+      }, 2200);
+    }
+
+    cvModal.classList.add("open");
+    cvModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    const closeBtn = cvModal.querySelector(".cv-close-btn");
+    if (closeBtn) {
+      window.setTimeout(() => closeBtn.focus(), 60);
+    }
+  }
+
+  function closeCvModal() {
+    if (!cvModal || !cvModal.classList.contains("open")) return;
+    cvModal.classList.remove("open");
+    cvModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+
+    if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === "function") {
+      lastFocusedBeforeModal.focus();
+    }
+  }
+
+  if (cvModalFrame) {
+    cvModalFrame.addEventListener("load", () => {
+      if (cvModalLoader) cvModalLoader.classList.add("hidden");
+    });
+  }
+
+  openCvTriggers.forEach((btn) => {
+    btn.addEventListener("click", (event) => {
+      event.preventDefault();
+      openCvModal(btn);
+    });
+  });
+
+  closeCvTriggers.forEach((el) => {
+    el.addEventListener("click", closeCvModal);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && cvModal && cvModal.classList.contains("open")) {
+      closeCvModal();
+    }
+  });
 
   /* ---------------- Mobile Menu ---------------- */
   const toggleBtn = document.querySelector(".toggle-btn");
@@ -137,13 +207,69 @@ document.addEventListener("DOMContentLoaded", () => {
     sections.forEach((section) => spyObserver.observe(section));
   }
 
-  /* ---------------- Scroll Reveal & Skill Bars ---------------- */
+  /* ---------------- Animated Metric Counters ---------------- */
+  function animateCounter(el) {
+    if (!el || el.dataset.counted === "true") return;
+    el.dataset.counted = "true";
+
+    const target = parseFloat(el.dataset.target || "0");
+    const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const suffix = el.dataset.suffix || "";
+
+    if (prefersReducedMotion || Number.isNaN(target)) {
+      el.textContent = `${target.toFixed(decimals)}${suffix}`;
+      return;
+    }
+
+    const duration = 1100;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // easeOutCubic
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = target * eased;
+      el.textContent = `${current.toFixed(decimals)}${suffix}`;
+      if (t < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        el.textContent = `${target.toFixed(decimals)}${suffix}`;
+      }
+    }
+
+    window.requestAnimationFrame(step);
+  }
+
+  // Trigger Hero counters shortly after hero entrance
+  const homeSection = document.getElementById("home");
+  if (homeSection) {
+    window.setTimeout(() => {
+      homeSection.querySelectorAll(".js-counter").forEach(animateCounter);
+    }, 520);
+  }
+
+  /* ---------------- Staggered Scroll Reveal & Skill Bars ---------------- */
+  document.querySelectorAll(".reveal-stagger").forEach((group) => {
+    Array.from(group.children).forEach((child, index) => {
+      child.style.setProperty("--stagger", String(index));
+    });
+  });
+
   const revealElements = document.querySelectorAll(".reveal");
   const progressBars = document.querySelectorAll(".progress-in[data-width]");
 
-  function fillProgressBars(container) {
+  function activateSectionEffects(container) {
     container.querySelectorAll(".progress-in[data-width]").forEach((bar) => {
       bar.style.width = bar.dataset.width;
+    });
+    container.querySelectorAll(".js-counter").forEach(animateCounter);
+
+    container.querySelectorAll(".reveal-stagger").forEach((group) => {
+      const totalDelay = Math.min(group.children.length * 75 + 620, 1200);
+      window.setTimeout(() => {
+        group.classList.add("stagger-done");
+      }, totalDelay);
     });
   }
 
@@ -153,24 +279,115 @@ document.addEventListener("DOMContentLoaded", () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("is-visible");
-            fillProgressBars(entry.target);
+            activateSectionEffects(entry.target);
             observer.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.08,
+        rootMargin: "0px 0px -36px 0px",
       }
     );
 
     revealElements.forEach((el) => revealObserver.observe(el));
   } else {
-    revealElements.forEach((el) => el.classList.add("is-visible"));
+    revealElements.forEach((el) => {
+      el.classList.add("is-visible");
+      activateSectionEffects(el);
+    });
     progressBars.forEach((bar) => {
       bar.style.width = bar.dataset.width;
     });
   }
+
+  /* ---------------- Interactive Cursor Spotlight & 3D Micro-Tilt ---------------- */
+  if (!prefersReducedMotion && !isCoarsePointer) {
+    document.querySelectorAll(".js-spotlight").forEach((card) => {
+      card.addEventListener(
+        "pointermove",
+        (event) => {
+          const rect = card.getBoundingClientRect();
+          const x = event.clientX - rect.left;
+          const y = event.clientY - rect.top;
+          card.style.setProperty("--mx", `${x}px`);
+          card.style.setProperty("--my", `${y}px`);
+        },
+        { passive: true }
+      );
+    });
+
+    document.querySelectorAll(".js-tilt").forEach((el) => {
+      const maxTilt = parseFloat(el.dataset.tiltMax || "3.5");
+      let rafId = null;
+
+      el.addEventListener(
+        "pointermove",
+        (event) => {
+          if (rafId) window.cancelAnimationFrame(rafId);
+          rafId = window.requestAnimationFrame(() => {
+            const rect = el.getBoundingClientRect();
+            const px = (event.clientX - rect.left) / rect.width - 0.5;
+            const py = (event.clientY - rect.top) / rect.height - 0.5;
+            const rotY = px * maxTilt * 2;
+            const rotX = -py * maxTilt * 2;
+            el.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateY(-4px)`;
+          });
+        },
+        { passive: true }
+      );
+
+      el.addEventListener("pointerleave", () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+        el.style.transform = "";
+      });
+    });
+  }
+
+  /* ---------------- One-Click Copy to Clipboard + Toast ---------------- */
+  const copyToast = document.getElementById("copyToast");
+  const copyToastText = document.getElementById("copyToastText");
+  let toastTimer = null;
+
+  function showCopyToast(message) {
+    if (!copyToast || !copyToastText) return;
+    copyToastText.textContent = message;
+    copyToast.classList.add("show");
+    copyToast.setAttribute("aria-hidden", "false");
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      copyToast.classList.remove("show");
+      copyToast.setAttribute("aria-hidden", "true");
+    }, 2400);
+  }
+
+  document.querySelectorAll(".js-copy-btn").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.copy;
+      const label = btn.dataset.copyLabel || "thông tin";
+      if (!text) return;
+
+      try {
+        await navigator.clipboard.writeText(text);
+        const icon = btn.querySelector("i");
+        btn.classList.add("copied");
+        if (icon) {
+          icon.classList.remove("fa-copy");
+          icon.classList.add("fa-check");
+        }
+        showCopyToast(`Đã sao chép ${label}: ${text}`);
+        window.setTimeout(() => {
+          btn.classList.remove("copied");
+          if (icon) {
+            icon.classList.remove("fa-check");
+            icon.classList.add("fa-copy");
+          }
+        }, 1800);
+      } catch (err) {
+        showCopyToast(`Không thể tự sao chép — giá trị: ${text}`);
+      }
+    });
+  });
 
   /* ---------------- Scroll Progress & Back-to-Top ---------------- */
   const scrollProgressBar = document.getElementById("scrollProgressBar");
