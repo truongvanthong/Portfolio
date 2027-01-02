@@ -142,7 +142,7 @@ export default function App() {
       <main>
         <HeroSection isDark={isDark} onOpenCv={() => setCvOpen(true)} />
         <TechMarquee />
-        <BentoAbout onOpenCv={() => setCvOpen(true)} />
+        <BentoAbout onOpenCv={() => setCvOpen(true)} onSelectProject={setSelectedProject} />
         <SkillsSection />
         <ProjectsSection onSelectProject={setSelectedProject} />
         <AchievementsSection />

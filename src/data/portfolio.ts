@@ -21,8 +21,8 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/truong-van-thong-b42021273/",
   facebook: "https://www.facebook.com/vanthong2307/",
   portraitUrl: `${BASE}assets/img/thong-kute.jpg`,
-  cvPdfUrl: `${BASE}assets/CV/Truong-Van-Thong-CV-Python%20Development.pdf`,
-  cvDownloadName: "Truong-Van-Thong-CV-Python-Development.pdf",
+  cvPdfUrl: `${BASE}assets/CV/Truong-Van-Thong-CV-Data-Engineer.pdf`,
+  cvDownloadName: "Truong-Van-Thong-CV-Data-Engineer.pdf",
   web3FormsKey: "d1b087f6-5a73-421e-bb95-08c69204c483",
   roles: [
     "Kỹ sư Dữ liệu (Data Engineer)",
@@ -57,11 +57,11 @@ export const HERO_METRICS: HeroMetric[] = [
   },
   {
     label: "Kiểm thử tự động",
-    value: "135+ Tests",
-    numericTarget: 135,
+    value: "145+ Tests",
+    numericTarget: 145,
     decimals: 0,
     suffix: "+",
-    sub: "75 dbt + 60 pytest CI",
+    sub: "75 dbt + 70 pytest CI",
   },
   {
     label: "Dự án thực tế",
@@ -73,17 +73,55 @@ export const HERO_METRICS: HeroMetric[] = [
   },
 ];
 
+export interface SkillProofRef {
+  label: string;
+  projectId?: string;
+}
+
 export interface ProficiencyItem {
   name: string;
   detail: string;
-  level: number;
+  usedIn: SkillProofRef[];
 }
 
 export const PROFICIENCIES: ProficiencyItem[] = [
-  { name: "Python & Backend", detail: "FastAPI · Django · Clean Architecture", level: 90 },
-  { name: "Data Engineering", detail: "dbt-core · Apache Airflow · PostgreSQL Star Schema", level: 86 },
-  { name: "AI / RAG & LLM", detail: "LangChain · QdrantDB · Google Gemini · OCR", level: 84 },
-  { name: "Frontend, Docker & CI/CD", detail: "React 18 · TypeScript · Tailwind · GitHub Actions", level: 80 },
+  {
+    name: "Python & Backend",
+    detail: "FastAPI · Django · Clean Architecture",
+    usedIn: [
+      { label: "VN IT Job Market", projectId: "vn-it-jobs" },
+      { label: "ChatBot IUH KHDL", projectId: "chatbot-iuh" },
+      { label: "Django Smart Shopping", projectId: "django-smart-shopping" },
+      { label: "VI NA YOUNG SPACE JSC" },
+    ],
+  },
+  {
+    name: "Data Engineering & ETL",
+    detail: "dbt-core · Apache Airflow · PostgreSQL Star Schema",
+    usedIn: [
+      { label: "VN IT Job Market", projectId: "vn-it-jobs" },
+      { label: "Data Pipeline with Airflow", projectId: "airflow-pipeline" },
+    ],
+  },
+  {
+    name: "AI / RAG & LLM",
+    detail: "LangChain · QdrantDB · Google Gemini · OCR",
+    usedIn: [
+      { label: "VN IT Job Market (RAG CV)", projectId: "vn-it-jobs" },
+      { label: "ChatBot IUH KHDL (FAIR 2024)", projectId: "chatbot-iuh" },
+      { label: "Data Analyst LLMs", projectId: "data-analyst-llms" },
+      { label: "Django Smart Shopping (OCR)", projectId: "django-smart-shopping" },
+    ],
+  },
+  {
+    name: "Frontend, Docker & CI/CD",
+    detail: "React 18 · TypeScript · Tailwind · GitHub Actions",
+    usedIn: [
+      { label: "VN IT Job Market (Vercel)", projectId: "vn-it-jobs" },
+      { label: "Portfolio v2" },
+      { label: "Data Pipeline with Airflow", projectId: "airflow-pipeline" },
+    ],
+  },
 ];
 
 export interface TimelineEntry {
@@ -250,7 +288,7 @@ export const PIPELINE_STAGES = [
   {
     step: "04",
     title: "FastAPI + Qdrant RAG",
-    detail: "60 pytest · PDF/DOCX CV Skill Gap + Gemini",
+    detail: "70 pytest · PDF/DOCX CV Skill Gap + Gemini",
     accent: "from-cyan-500 to-emerald-500",
   },
   {
@@ -270,19 +308,19 @@ export const PROJECTS: ProjectItem[] = [
     title: "VN IT Job Market Data Platform",
     subtitle: "End-to-End Data Warehouse, SaaS Analytics & RAG CV Advisor",
     shortDesc:
-      "Nền tảng dữ liệu tự động thu thập tin tuyển dụng IT tại Việt Nam hằng ngày từ 3 Official Public APIs (SmartRecruiters, Jobicy, Greenhouse — Axon, WorldQuant, Agoda, Binance, NAVER), chuẩn hóa kho Star Schema bằng PostgreSQL 16 + dbt-core, phục vụ qua FastAPI + React/TypeScript/Tailwind (Vercel) và tích hợp AI CV Advisor (RAG) hỗ trợ upload file CV (PDF/DOCX).",
+      "Nền tảng dữ liệu tự động thu thập tin tuyển dụng IT tại Việt Nam hằng ngày từ 3 Official Public APIs (SmartRecruiters, Jobicy, Greenhouse — Axon, WorldQuant, NAVER), chuẩn hóa kho Star Schema bằng PostgreSQL 16 + dbt-core, phục vụ qua FastAPI + React/TypeScript/Tailwind (Vercel) và tích hợp AI CV Advisor (RAG) hỗ trợ upload file CV (PDF/DOCX).",
     problem:
       "Dữ liệu tuyển dụng IT Việt Nam ngoài thực tế cực kỳ nhiễu (21 cách viết địa điểm, nhiều loại tiền tệ/lương, tin trùng chéo nguồn) trong khi đa số sàn nội địa cấm scraping theo ToS/robots.txt.",
     architecture:
       "Thiết kế adapter chuẩn cho 3 Official Public APIs hợp lệ, ẩn PII trước khi nạp `raw` (idempotent `ON CONFLICT DO NOTHING`), biến đổi qua `dbt-core` thành Star Schema (`fact_job_posting`, `dim_company`, `dim_location`, `dim_skill`, `dim_date`, `bridge_job_skill`), lưu vector 768 chiều trên Neon Postgres hydrate sang Qdrant (`$0/tháng` không cần thẻ) và phục vụ qua FastAPI + React 18/TypeScript trên Vercel.",
     highlights: [
       "Tự động chạy hằng ngày qua Apache Airflow (local) và GitHub Actions (02:00 GMT+7) kèm phát hiện bất thường ở bảng `ops.pipeline_runs`.",
-      "Đạt 75/75 dbt tests + 60/60 pytest offline + `ruff` + `tsc --noEmit` + `vite build` xanh 100% trên CI.",
+      "Đạt 75/75 dbt tests + 70/70 pytest offline + `ruff` + `tsc --noEmit` + `vite build` xanh 100% trên CI.",
       "RAG CV Advisor đọc trực tiếp file PDF/DOCX/TXT/MD trong bộ nhớ, tự ẩn Email/SĐT và gợi ý kỹ năng còn thiếu kèm trích dẫn [1]..[N] từ tin thật.",
       "Chuyển đổi hoàn toàn từ Streamlit lên React 18 + TypeScript + Tailwind + Recharts (Dark Analytics ↔ Clean Light SaaS), phát hành MIT License.",
     ],
     metrics: [
-      "75/75 dbt tests & 60/60 pytest",
+      "75/75 dbt tests & 70/70 pytest",
       "3 Official APIs + Star Schema",
       "React/TS SaaS + RAG Upload CV",
       "Live Deploy ($0/tháng · MIT)",
@@ -305,7 +343,7 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: "https://vn-it-jobs.vercel.app/",
     liveLabel: "Live Web App (Vercel)",
     apiUrl: "https://vn-it-jobs-api.onrender.com/docs",
-    githubUrl: "https://github.com/truongvanthong/vn-it-jobs-",
+    githubUrl: "https://github.com/truongvanthong/vn-it-jobs",
     icon: "database",
   },
   {

@@ -1,25 +1,35 @@
 import { motion } from "framer-motion";
 import {
+  ArrowUpRight,
   Briefcase,
   Calendar,
   CheckCircle2,
   Download,
   Eye,
+  FolderGit2,
   GraduationCap,
   IdCard,
   MessageSquare,
   Sparkles,
   Star,
 } from "lucide-react";
-import { EDUCATION, EXPERIENCE, PROFICIENCIES, PROFILE } from "../data/portfolio";
+import {
+  EDUCATION,
+  EXPERIENCE,
+  PROFICIENCIES,
+  PROFILE,
+  PROJECTS,
+  type ProjectItem,
+} from "../data/portfolio";
 import { SectionHeading } from "./SectionHeading";
 import { SpotlightCard } from "./SpotlightCard";
 
 interface BentoAboutProps {
   onOpenCv: () => void;
+  onSelectProject: (project: ProjectItem) => void;
 }
 
-export function BentoAbout({ onOpenCv }: BentoAboutProps) {
+export function BentoAbout({ onOpenCv, onSelectProject }: BentoAboutProps) {
   return (
     <section id="about" className="relative py-22 sm:py-26">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -136,46 +146,60 @@ export function BentoAbout({ onOpenCv }: BentoAboutProps) {
                     Năng lực cốt lõi
                   </h3>
                   <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
-                    Production Engineering Focus
+                    Kiểm chứng qua dự án thực tế
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-5">
-                {PROFICIENCIES.map((skill, index) => (
-                  <div key={skill.name}>
-                    <div className="mb-1.5 flex items-baseline justify-between gap-2">
-                      <div>
-                        <div className="text-sm font-semibold text-slate-900 dark:text-white">
-                          {skill.name}
-                        </div>
-                        <div className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
-                          {skill.detail}
-                        </div>
+              <div className="space-y-4">
+                {PROFICIENCIES.map((skill) => (
+                  <div
+                    key={skill.name}
+                    className="rounded-xl border border-slate-200/75 bg-slate-50/75 p-3.5 transition-colors hover:border-indigo-400/45 dark:border-slate-800/80 dark:bg-slate-950/55 dark:hover:border-cyan-400/35"
+                  >
+                    <div className="flex flex-wrap items-baseline justify-between gap-1.5">
+                      <div className="text-sm font-bold text-slate-900 dark:text-white">
+                        {skill.name}
                       </div>
-                      <span className="font-mono text-xs font-bold text-indigo-600 dark:text-cyan-400">
-                        {skill.level}%
+                      <span className="font-mono text-[10.5px] font-medium text-indigo-600 dark:text-cyan-400">
+                        {skill.usedIn.length} minh chứng
                       </span>
                     </div>
-                    <div
-                      role="progressbar"
-                      aria-label={skill.name}
-                      aria-valuenow={skill.level}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      className="h-2.5 w-full overflow-hidden rounded-full bg-slate-200/80 dark:bg-slate-800/90"
-                    >
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true, amount: 0.5 }}
-                        transition={{
-                          duration: 0.95,
-                          delay: 0.12 * index,
-                          ease: [0.22, 1, 0.36, 1],
-                        }}
-                        className="bar-glint h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400"
-                      />
+                    <div className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-slate-400">
+                      {skill.detail}
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {skill.usedIn.map((ref) => {
+                        const matchedProject = ref.projectId
+                          ? PROJECTS.find((p) => p.id === ref.projectId)
+                          : undefined;
+
+                        if (matchedProject) {
+                          return (
+                            <button
+                              key={ref.label}
+                              type="button"
+                              onClick={() => onSelectProject(matchedProject)}
+                              title={`Xem Case Study: ${matchedProject.title}`}
+                              className="inline-flex items-center gap-1 rounded-lg border border-indigo-500/25 bg-indigo-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-indigo-700 transition hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-500 hover:text-white dark:border-cyan-400/25 dark:bg-cyan-500/10 dark:text-cyan-300 dark:hover:border-cyan-400 dark:hover:bg-cyan-500 dark:hover:text-slate-950"
+                            >
+                              <FolderGit2 className="h-3 w-3 shrink-0" />
+                              <span>{ref.label}</span>
+                              <ArrowUpRight className="h-3 w-3 shrink-0 opacity-75" />
+                            </button>
+                          );
+                        }
+
+                        return (
+                          <span
+                            key={ref.label}
+                            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-slate-600 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-300"
+                          >
+                            <FolderGit2 className="h-3 w-3 shrink-0 text-slate-400 dark:text-slate-500" />
+                            <span>{ref.label}</span>
+                          </span>
+                        );
+                      })}
                     </div>
                   </div>
                 ))}
